@@ -182,36 +182,6 @@ export default function RootLayout({
       "https://www.instagram.com/fuegolatino.dancestudio/",
       "https://www.facebook.com/FuegoLatinoDS",
     ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "5.0",
-      reviewCount: "47",
-      bestRating: "5",
-      worstRating: "1",
-    },
-    review: [
-      {
-        "@type": "Review",
-        author: { "@type": "Person", name: "Mariana G." },
-        reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-        reviewBody: "En un mes ya bailaba social sin miedo. Las clases son dinámicas y el ambiente es súper cálido.",
-        name: "Alumna de Bachata",
-      },
-      {
-        "@type": "Review",
-        author: { "@type": "Person", name: "Luis R." },
-        reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-        reviewBody: "Aprendí técnica y musicalidad real, no solo pasos. Además hacen comunidad, siempre hay eventos.",
-        name: "Salsa y Social",
-      },
-      {
-        "@type": "Review",
-        author: { "@type": "Person", name: "Andrea P." },
-        reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-        reviewBody: "Las coreos se sienten de show. Las instalaciones son modernas y los coaches súper atentos.",
-        name: "Urbano",
-      },
-    ],
     areaServed: {
       "@type": "City",
       name: "Monterrey",
