@@ -9,6 +9,5 @@ export const navItems = [
   { label: "Inicio", href: "#hero" },
   { label: "Estilos", href: "#estilos" },
   { label: "Horarios", href: "#horarios" },
-  { label: "Testimonios", href: "#testimonios" },
   { label: "Contacto", href: "#contacto" },
 ];
