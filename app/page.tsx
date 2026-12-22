@@ -2,14 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
+import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { Competitions } from "./sections/competitions";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { WhatsAppFloat } from "./components/WhatsAppFloat";
-import { whatsappNumber, whatsappLink } from "./constants";
+import { classesLink, mapsUrl, studioAddress, whatsappNumber, whatsappLink } from "./constants";
 
 const highlights = [
   { icon: "🤝", title: "Acompañamiento cercano", detail: "Instructores que guían paso a paso y sin juicios." },
@@ -26,7 +25,7 @@ const stylesOffered = [
     gradient: "from-flame-500/20 to-flame-600/10",
   },
   {
-    name: "Bachata Sensual",
+    name: "Bachata",
     emoji: "💫",
     description: "Flow caribeño, body rolls y giros suaves.",
     level: "Básico / Intermedio",
@@ -40,13 +39,16 @@ const stylesOffered = [
     gradient: "from-red-500/20 to-flame-500/10",
   },
   {
-    name: "Jazz & Contempo",
-    emoji: "✨",
-    description: "Líneas largas, técnica y flow escénico para adultos.",
-    level: "Adultos",
+    name: "Cumbia",
+    emoji: "🎶",
+    description: "Ritmo, vueltas y sabor para prender la pista.",
+    level: "Pregunta por tu grupo",
     gradient: "from-orange-500/20 to-flame-500/10",
   },
 ];
+
+// Hidden while the studio confirms its class times; set to true to show the schedule again.
+const showSchedule = false;
 
 const schedule = [
   {
@@ -61,25 +63,24 @@ const schedule = [
     day: "Martes",
     emoji: "🔥",
     slots: [
-      { time: "7:00 PM", classes: ["Jazz Lírico"] },
       { time: "8:00 PM", classes: ["Urbano"] },
-      { time: "9:00 PM", classes: ["Entrenamiento de Bachata (Men's y Ladies)"] },
+      { time: "9:00 PM", classes: ["Ladies"] },
     ],
   },
   {
     day: "Miércoles",
     emoji: "✨",
     slots: [
-      { time: "8:00 PM", classes: ["Salsa"] },
-      { time: "9:00 PM", classes: ["Bachata"] },
+      { time: "8:00 PM", classes: ["Cumbia"] },
+      { time: "9:00 PM", classes: ["Salsa"] },
     ],
   },
   {
-    day: "Sábado",
-    emoji: "🤸‍♀️",
+    day: "Jueves",
+    emoji: "💃",
     slots: [
-      { time: "11:00 AM", classes: ["Danza Aérea (Kids)"] },
-      { time: "12:30 PM", classes: ["Danza Aérea (Adultos)"] },
+      { time: "8:00 PM", classes: ["Salsa On 2"] },
+      { time: "9:00 PM", classes: ["Bachata Tradicional"] },
     ],
   },
 ];
@@ -109,17 +110,44 @@ const testimonials = [
 ];
 
 const gallery = [
-  { src: "/images/fuego-1.jpg", alt: "Bailarines profesionales de Fuego Latino Dance Studio en presentación de baile latino en Monterrey", speed: -8 },
-  { src: "/images/fuego-2.jpg", alt: "Clase de baile en Fuego Latino Dance Studio - Estudiantes aprendiendo salsa y bachata", speed: -4 },
-  { src: "/images/fuego-3.jpg", alt: "Comunidad de bailarines de Fuego Latino Dance Studio en evento social de baile", speed: -2 },
+  { src: "/images/fuego-1.jpg", alt: "Bailarines profesionales de Fuego Latino Dance Studio en presentación de baile latino en Monterrey" },
+  { src: "/images/fuego-2.jpg", alt: "Clase de baile en Fuego Latino Dance Studio - Estudiantes aprendiendo salsa y bachata" },
+  { src: "/images/fuego-3.jpg", alt: "Comunidad de bailarines de Fuego Latino Dance Studio en evento social de baile" },
 ];
 
 const photoGridItems = [
-  { src: "/images/fuego-4.jpg", alt: "Show de baile profesional Fuego Latino Dance Studio - Presentación en escenario", span: "row-span-2" },
+  { src: "/images/fuego-4.jpg", alt: "Show de baile profesional Fuego Latino Dance Studio - Presentación en escenario", span: "lg:col-span-2 lg:row-span-2" },
   { src: "/images/fuego-5.jpg", alt: "Grupo de estudiantes en clase de baile latino en Fuego Latino Dance Studio Monterrey", span: "" },
   { src: "/images/fuego-6.jpg", alt: "Ambiente moderno del estudio de baile Fuego Latino Dance Studio en Monterrey", span: "" },
-  { src: "/images/studio-fuego.jpg", alt: "Espacio seguro y profesional para clases de baile en Fuego Latino Dance Studio Monterrey", span: "" },
+  { src: "/images/studio-fuego.webp", alt: "Espacio seguro y profesional para clases de baile en Fuego Latino Dance Studio Monterrey", span: "lg:col-span-2" },
 ];
+
+// Visible answers and FAQPage structured data share this list, so they cannot drift apart.
+const faqs = [
+  {
+    question: "¿Dónde está Fuego Latino Dance Studio?",
+    answer: `En ${studioAddress}, 64820, Monterrey, Nuevo León.`,
+    link: { label: "Ver en Google Maps", href: mapsUrl },
+  },
+  {
+    question: "¿Qué puedo bailar?",
+    answer:
+      "Salsa, bachata, urbano y cumbia. Pregunta por WhatsApp qué grupo te queda mejor.",
+  },
+];
+
+const faqStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.link ? `${faq.answer} <a href="${faq.link.href.replaceAll("&", "&amp;")}">${faq.link.label}</a>` : faq.answer,
+    },
+  })),
+};
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -156,64 +184,34 @@ export default function Home() {
   //   [testimonialIndex],
   // );
 
-  const [formState, setFormState] = useState<{
-    loading: boolean;
-    error: string;
-    success: boolean;
-  }>({ loading: false, error: "", success: false });
-
-  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setFormState({ loading: true, error: "", success: false });
-
-    const formData = new FormData(e.currentTarget);
-    const name = formData.get("name")?.toString().trim() || "";
-    const email = formData.get("email")?.toString().trim() || "";
-    const interest = formData.get("interest")?.toString().trim() || "";
-
-    if (!name) {
-      setFormState({ loading: false, error: "Por favor ingresa tu nombre", success: false });
-      return;
-    }
-
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setFormState({ loading: false, error: "Por favor ingresa un correo válido", success: false });
-      return;
-    }
-
-    const message = `Hola, soy ${name}${email ? ` (${email})` : ""}. Quiero info sobre ${interest || "clases"} en Fuego Latino.`;
-    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-
-    setTimeout(() => {
-      window.open(url, "_blank");
-      setFormState({ loading: false, error: "", success: true });
-      (e.target as HTMLFormElement).reset();
-      setTimeout(() => {
-        setFormState({ loading: false, error: "", success: false });
-      }, 3000);
-    }, 500);
-  };
-
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      <Header />
-      <main className="mx-auto flex max-w-7xl flex-col gap-32 px-4 pb-32 pt-12 sm:px-8 lg:px-12">
-        <Hero />
-        <Highlights />
-        <SocialMedia />
-        <Styles />
-        <Schedule />
-        <PhotoGrid />
-        <GalleryCategories />
-        <Competitions />
-        {/* <Testimonials current={currentTestimonial} setIndex={setTestimonialIndex} /> */}
-        <ParallaxShowcase />
-        <FinalCta onSubmit={handleFormSubmit} formState={formState} />
-      </main>
-      <Footer />
-      <ScrollToTop />
-      <WhatsAppFloat />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+        />
+        <Header />
+        <main className="mx-auto flex max-w-7xl flex-col gap-20 px-4 pb-24 pt-4 sm:px-8 lg:px-12">
+          <Hero />
+          <Highlights />
+          <Styles />
+          {showSchedule ? <Schedule /> : <AskAboutClasses />}
+          <SocialMedia />
+          <PhotoGrid />
+          <GalleryCategories />
+          <Competitions />
+          {/* <Testimonials current={currentTestimonial} setIndex={setTestimonialIndex} /> */}
+          <ParallaxShowcase />
+          <FirstClass />
+        </main>
+        <Footer />
+        <ScrollToTop />
+        <aside aria-label="Contacto rápido">
+          <WhatsAppFloat />
+        </aside>
+      </div>
+    </MotionConfig>
   );
 }
 
@@ -226,18 +224,17 @@ function Hero() {
       <div className="relative rounded-[2.5rem] border border-flame-500/20 bg-gradient-to-br from-ink-900/90 via-ink-900/80 to-ink-800/90 overflow-hidden shadow-2xl shadow-flame-500/10">
         <div className="absolute inset-0">
         <Image
-            src="/images/studio-fuego.jpg"
-            alt="Fuego Latino Dance Studio - Estudio de baile latino moderno en Monterrey, Nuevo León"
+            src="/images/studio-fuego.webp"
+            alt=""
             fill
-          priority
-            sizes="(min-width: 1280px) 60vw, 100vw"
+            sizes="640px"
             className="object-cover opacity-25"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-flame-500/10 via-transparent to-transparent" style={{ left: '4px', top: '32px' }} />
         </div>
 
-        <div className="relative grid gap-12 px-6 py-16 sm:px-10 lg:grid-cols-2 lg:px-14 lg:py-20 overflow-hidden" style={{ borderRadius: '40px' }}>
+        <div className="relative grid gap-6 px-4.5 py-6.5 sm:gap-12 sm:px-10 sm:py-16 lg:grid-cols-2 lg:items-center lg:px-14 lg:py-20 overflow-hidden" style={{ borderRadius: '40px' }}>
           <div className="absolute inset-0 -z-10 pointer-events-none" style={{ borderRadius: '40px' }}>
             <div className="absolute inset-0 bg-gradient-to-t from-transparent via-flame-500/15 to-transparent animate-pulse" />
             <div className="absolute left-0 top-0 h-full w-1/3 bg-gradient-to-r from-flame-600/25 via-flame-500/15 to-transparent blur-2xl" style={{ animation: 'flicker 3s ease-in-out infinite' }} />
@@ -250,9 +247,9 @@ function Hero() {
           </div>
           <motion.div
             variants={staggerParent}
-            initial="hidden"
+            initial={false}
             animate="visible"
-            className="flex flex-col gap-8 relative z-10"
+            className="flex flex-col gap-4.5 sm:gap-8 relative z-10"
           >
             <motion.div variants={fadeUp} className="flex items-center gap-3">
               <span className="inline-flex items-center gap-2 rounded-full bg-flame-500/15 px-4 py-2 text-sm font-semibold text-flame-100 ring-1 ring-flame-500/30 backdrop-blur-sm">
@@ -263,7 +260,7 @@ function Hero() {
 
             <motion.h1
               variants={fadeUp}
-              className="text-5xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl"
+              className="text-[clamp(2.1rem,4.2vw,3.35rem)] font-extrabold leading-[1.1] tracking-tight text-balance"
             >
               <span className="text-foreground drop-shadow-lg">Academia de baile</span>
               <br />
@@ -274,58 +271,56 @@ function Hero() {
 
             <motion.p
               variants={fadeUp}
-              className="text-xl leading-relaxed text-foreground/80 max-w-lg font-medium text-balance"
+              className="text-base leading-relaxed text-foreground/80 max-w-lg font-medium text-balance sm:text-xl"
             >
-              Salsa, bachata, urbano, jazz y contemporáneo en un espacio seguro y cálido.
-              Comunidad que acompaña tu proceso, cero juicios y mucho ritmo.
+              Salsa, bachata, urbano y cumbia en un espacio seguro y cálido.
+              Estamos en {studioAddress}.
             </motion.p>
 
-            <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-4">
+            <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3">
               <Link
                 href={whatsappLink}
                 target="_blank"
-                className="group relative overflow-hidden inline-flex items-center justify-center rounded-full bg-linear-to-r from-flame-500 to-flame-600 px-8 py-4 text-base font-bold text-ink-950 shadow-xl shadow-flame-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-flame-500/60 hover:-translate-y-1.5 hover:scale-105"
+                className="group relative overflow-hidden inline-flex w-full items-center justify-center rounded-full bg-linear-to-r from-flame-500 to-flame-600 px-8 py-4 sm:w-auto text-base font-bold text-ink-950 shadow-xl shadow-flame-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-flame-500/60 hover:-translate-y-1.5 hover:scale-105"
               >
-                <span className="relative z-10">Agenda clase por WhatsApp</span>
+                <span className="relative z-10">Agenda tu clase muestra</span>
                 <div className="absolute inset-0 bg-linear-to-r from-flame-400 to-flame-500 opacity-0 group-hover:opacity-100 transition-opacity" />
               </Link>
               <Link
-                href="#horarios"
-                className="inline-flex items-center justify-center rounded-full border-2 border-flame-500/40 px-6 py-3.5 text-base font-semibold text-flame-100 transition-all duration-300 hover:-translate-y-1 hover:border-flame-400/60 hover:bg-flame-500/15 hover:shadow-lg hover:shadow-flame-500/20"
+                href="#clases"
+                className="inline-flex w-full items-center justify-center rounded-full border-2 border-flame-500/40 px-6 py-3.5 sm:w-auto text-base font-semibold text-flame-100 transition-all duration-300 hover:-translate-y-1 hover:border-flame-400/60 hover:bg-flame-500/15 hover:shadow-lg hover:shadow-flame-500/20"
               >
-                Ver horarios →
+                Preguntar por clases
               </Link>
             </motion.div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 40 }}
-            animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: 0.8, ease: "easeOut", delay: 0.3 } }}
-            className="relative flex items-center justify-center lg:justify-end z-10"
+            initial={false}
+            className="relative flex items-center justify-center z-10"
           >
-            <div className="relative w-full max-w-md">
+            <div className="relative w-full">
               <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-flame-500/20 to-flame-600/10 blur-2xl" />
               <div className="relative overflow-hidden rounded-3xl border border-flame-500/20 bg-ink-900/80 shadow-2xl">
                 <Image
-                  src="/images/studio-fuego.jpg"
-                  alt="Fuego Latino Dance Studio - Estudio de baile latino moderno en Monterrey"
-                  width={1200}
-                  height={1600}
-                  className="h-[380px] w-full object-cover object-top"
+                  src="/images/studio-fuego.webp"
+                  alt="Equipo de Fuego Latino Dance Studio en una competencia de baile"
+                  width={1600}
+                  height={1200}
+                  sizes="(min-width: 1280px) 512px, (min-width: 1024px) 45vw, 92vw"
+                  className="h-[260px] w-full object-cover object-top sm:h-[380px]"
                   priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/40 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <div className="flex items-center gap-4 rounded-2xl bg-ink-900/80 backdrop-blur-xl p-4 border border-flame-500/20">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-flame-500/20 text-2xl">
-                      🔥
-                    </div>
-                    <div>
-                      <p className="text-base font-bold text-flame-100">Espacio seguro</p>
-                      <p className="text-sm text-foreground/60">Para disfrutar, aprender y compartir baile</p>
-                    </div>
-                  </div>
-                </div>
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="studio-map-link absolute inset-x-3 bottom-3 flex min-h-12 items-center justify-between gap-3 rounded-[14px] border border-flame-400/30 bg-ink-900/90 px-4 py-2.5 text-sm font-bold text-flame-100 transition-colors hover:bg-[#2e1606]"
+                >
+                  Ver ubicación en el mapa
+                  <span aria-hidden="true" className="text-lg text-flame-300">↗</span>
+                </a>
               </div>
             </div>
           </motion.div>
@@ -353,7 +348,7 @@ function Highlights() {
           <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-flame-500/10 blur-2xl group-hover:bg-flame-500/20 transition-colors" />
           <div className="absolute inset-0 bg-flame-500/0 group-hover:bg-flame-500/10 transition-colors duration-500" style={{ left: '4px', top: '32px' }} />
           <div className="relative">
-            <div className="flex items-start gap-3 mb-2">
+            <div className="flex items-start gap-3 mb-2 sm:max-lg:flex-col">
               <span className="text-4xl transform transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 flex-shrink-0">{item.icon}</span>
               <div className="flex-1">
                 <p className="text-xl font-bold text-flame-100 mb-2">{item.title}</p>
@@ -385,9 +380,9 @@ function SocialMedia() {
             <p className="text-sm font-bold uppercase tracking-[0.25em] text-flame-400 mb-4">
               Síguenos
             </p>
-            <h3 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl mb-4">
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl mb-4">
               <span className="bg-gradient-to-r from-flame-100 to-flame-300 bg-clip-text text-transparent">Únete a nuestra comunidad</span>
-            </h3>
+            </h2>
             <p className="text-lg text-foreground/70 font-medium max-w-2xl mx-auto">
               Mira nuestras clases, shows y momentos especiales en nuestras redes sociales.
             </p>
@@ -490,9 +485,48 @@ function Styles() {
   );
 }
 
+function AskAboutClasses() {
+  return (
+    <section id="clases">
+      <div className="relative overflow-hidden rounded-[2.5rem] border border-flame-500/30 bg-gradient-to-br from-ink-900 via-ink-900/95 to-ink-800 p-6 sm:p-10 lg:p-14 shadow-2xl shadow-flame-500/15">
+        <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-flame-500/15 blur-[80px]" />
+        <div className="relative grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.25em] text-flame-400 mb-4">
+              Clases
+            </p>
+            <h2 className="text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
+              <span className="bg-gradient-to-r from-flame-100 to-flame-300 bg-clip-text text-transparent">Encuentra tu grupo</span>
+            </h2>
+            <p className="mt-5 max-w-[46ch] text-lg font-medium leading-relaxed text-foreground/80">
+              Dinos si quieres salsa, bachata, urbano o cumbia y te contamos qué días y horas hay lugar.
+            </p>
+            <Link
+              href={classesLink}
+              target="_blank"
+              className="mt-8 inline-flex min-h-14 w-full items-center justify-center rounded-full bg-gradient-to-r from-flame-500 to-flame-600 px-8 py-4 text-center text-base font-bold text-ink-950 shadow-xl shadow-flame-500/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-flame-500/50 sm:w-auto"
+            >
+              Preguntar por clases en WhatsApp
+            </Link>
+          </div>
+          <div className="relative h-[260px] overflow-hidden rounded-3xl border border-flame-500/20 sm:h-[380px]">
+            <Image
+              src="/images/fuego-clases/clase2.jpeg"
+              alt="Grupo de alumnos de Fuego Latino Dance Studio al terminar una clase"
+              fill
+              sizes="(min-width: 1280px) 512px, (min-width: 1024px) 45vw, 92vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Schedule() {
   return (
-    <section id="horarios" className="relative space-y-10">
+    <section id="clases" className="relative space-y-10">
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_20%,rgba(255,106,0,0.08),transparent_35%),radial-gradient(circle_at_80%_0%,rgba(255,143,51,0.06),transparent_30%)]" />
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -520,7 +554,7 @@ function Schedule() {
           <Link
             href={whatsappLink}
             target="_blank"
-            className="rounded-full bg-gradient-to-r from-flame-500 to-flame-600 px-4 py-2 text-xs font-bold text-ink-950 shadow-lg shadow-flame-500/30 transition-all duration-300 hover:shadow-xl hover:shadow-flame-500/40 hover:-translate-y-1 hover:scale-105"
+            className="inline-flex min-h-11 items-center rounded-full bg-gradient-to-r from-flame-500 to-flame-600 px-5 py-2 text-sm font-bold text-ink-950 shadow-lg shadow-flame-500/30 transition-all duration-300 hover:shadow-xl hover:shadow-flame-500/40 hover:-translate-y-1 hover:scale-105"
           >
             Agendar horario
           </Link>
@@ -532,41 +566,41 @@ function Schedule() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
-        className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+        className="grid gap-5 sm:grid-cols-2 xl:grid-cols-5"
       >
         {schedule.map((row) => (
           <motion.div
             key={row.day}
             variants={fadeUp}
-            className="group relative overflow-hidden rounded-3xl border border-flame-500/30 bg-gradient-to-br from-ink-900/90 via-ink-900/80 to-ink-800/90 p-7 transition-all duration-300 hover:border-flame-500/60 hover:-translate-y-2 hover:shadow-2xl hover:shadow-flame-500/25 hover:scale-[1.02]"
+            className="group relative overflow-hidden rounded-3xl border border-flame-500/30 bg-gradient-to-br from-ink-900/90 via-ink-900/80 to-ink-800/90 p-7 xl:p-5 sm:max-xl:last:col-span-2 transition-all duration-300 hover:border-flame-500/60 hover:-translate-y-2 hover:shadow-2xl hover:shadow-flame-500/25 hover:scale-[1.02]"
           >
             <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-flame-500/15 blur-3xl group-hover:bg-flame-500/25 transition-colors" />
             <div className="absolute inset-px rounded-[22px] border border-white/5 backdrop-blur-[2px] pointer-events-none" />
             <div className="relative">
-              <div className="flex items-center justify-between gap-3 mb-4">
-                <div className="flex items-center gap-3">
+              <div className="flex items-center justify-between gap-2 mb-4 xl:flex-col xl:items-start">
+                <div className="flex items-center gap-2">
                   <span className="text-2xl">{row.emoji}</span>
                   <div>
-                    <h3 className="text-2xl font-bold text-flame-100">{row.day}</h3>
-                    <p className="text-xs text-foreground/50">Cupo limitado · Reserva</p>
+                    <h3 className="text-2xl font-bold text-flame-100 xl:text-xl">{row.day}</h3>
+                    <p className="text-xs text-foreground/70">Cupo limitado · Reserva</p>
                   </div>
                 </div>
-                <span className="rounded-full bg-flame-500/15 px-3 py-1 text-[11px] font-semibold text-flame-100 ring-1 ring-flame-500/30">
+                <span className="rounded-full bg-flame-500/15 px-2.5 py-1 text-xs font-semibold text-flame-100 ring-1 ring-flame-500/30">
                   Presencial
                 </span>
               </div>
-              <div className="space-y-4">
+              <div className="grid gap-4 sm:max-xl:group-last:grid-cols-2">
                 {row.slots.map((slot) => (
                   <div
                     key={slot.time}
-                    className="rounded-2xl bg-ink-800/80 p-5 border border-flame-500/25 shadow-inner shadow-black/40 transition-all duration-300 group-hover:border-flame-500/40"
+                    className="rounded-2xl bg-ink-800/80 p-5 xl:p-3.5 border border-flame-500/25 shadow-inner shadow-black/40 transition-all duration-300 group-hover:border-flame-500/40"
                   >
                     <p className="text-flame-100 font-semibold text-sm mb-3">{slot.time}</p>
                     <div className="flex flex-wrap gap-2 mb-3">
                       {slot.classes.map((cls) => (
                         <span
                           key={cls}
-                          className="rounded-full bg-flame-500/15 px-3 py-1.5 text-xs font-semibold text-flame-50 ring-1 ring-flame-500/40"
+                          className="rounded-full bg-flame-500/15 px-3 xl:px-2 py-1.5 text-xs font-semibold text-flame-50 ring-1 ring-flame-500/40"
                         >
                           {cls}
                         </span>
@@ -577,7 +611,7 @@ function Schedule() {
                         `Hola, quiero reservar clase el ${row.day} a las ${slot.time} en Fuego Latino.\n\nClases disponibles:\n${slot.classes.map(cls => `• ${cls}`).join('\n')}`
                       )}`}
                       target="_blank"
-                      className="inline-flex items-center justify-center w-full rounded-xl bg-gradient-to-r from-flame-500 to-flame-600 px-4 py-2.5 text-xs font-bold text-ink-950 shadow-lg shadow-flame-500/25 transition-all duration-300 hover:shadow-xl hover:shadow-flame-500/35 hover:-translate-y-1 hover:scale-[1.02]"
+                      className="inline-flex min-h-11 items-center justify-center w-full rounded-xl bg-gradient-to-r from-flame-500 to-flame-600 px-2 py-2.5 text-sm font-bold text-ink-950 shadow-lg shadow-flame-500/25 transition-all duration-300 hover:shadow-xl hover:shadow-flame-500/35 hover:-translate-y-1 hover:scale-[1.02]"
                     >
                       Reservar {slot.time}
                     </Link>
@@ -626,11 +660,11 @@ function PhotoGrid() {
               src={item.src}
               alt={item.alt}
               fill
-              sizes="(min-width: 1024px) 25vw, 50vw"
+              sizes="(min-width: 1024px) 50vw, (min-width: 640px) 50vw, 100vw"
               loading="lazy"
-              className="object-cover transition-all duration-700 group-hover:scale-110"
+              className="object-cover object-top transition-all duration-700 group-hover:scale-110"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/20 to-transparent" />
             <div className="absolute inset-0 bg-flame-500/0 group-hover:bg-flame-500/10 transition-colors duration-500" style={{ left: '4px', top: '32px' }} />
             <div className="absolute bottom-0 left-0 right-0 p-4 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
               <p className="text-sm font-bold text-flame-100 drop-shadow-lg">{item.alt}</p>
@@ -830,17 +864,8 @@ function ParallaxShowcase() {
 
       <div className="grid gap-5 lg:grid-cols-3">
         {gallery.map((item, idx) => (
-          <div
-            key={item.src}
-            className="animate-css-parallax"
-            style={
-              {
-                "--parallax-start": `${Math.abs(item.speed) * 10}px`,
-                "--parallax-end": `${item.speed * 10}px`,
-              } as React.CSSProperties
-            }
-          >
             <motion.div
+              key={item.src}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -855,144 +880,83 @@ function ParallaxShowcase() {
                 loading="lazy"
                 className="object-cover transition-all duration-700 group-hover:scale-125"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/30 to-transparent" />
               <div className="absolute inset-0 bg-flame-500/0 group-hover:bg-flame-500/15 transition-colors duration-500" />
               <div className="absolute bottom-0 left-0 right-0 p-6 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                 <p className="text-lg font-bold text-flame-100 drop-shadow-lg">{item.alt}</p>
               </div>
             </motion.div>
-          </div>
         ))}
       </div>
     </section>
   );
 }
 
-function FinalCta({
-  onSubmit,
-  formState
-}: {
-  onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
-  formState: { loading: boolean; error: string; success: boolean };
-}) {
+function FirstClass() {
   return (
     <section id="contacto">
-      <div className="relative overflow-hidden rounded-[2.5rem] border border-flame-500/30 bg-gradient-to-br from-ink-900 via-ink-900/95 to-ink-800 p-8 sm:p-12 shadow-2xl shadow-flame-500/15">
+      <div className="relative overflow-hidden rounded-[2.5rem] border border-flame-500/30 bg-gradient-to-br from-ink-900 via-ink-900/95 to-ink-800 p-6 sm:p-10 lg:p-14 shadow-2xl shadow-flame-500/15">
         <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-flame-500/15 blur-[80px]" />
         <div className="absolute -left-20 -bottom-20 h-48 w-48 rounded-full bg-flame-600/10 blur-[60px]" />
 
-        <div className="relative grid gap-12 lg:grid-cols-2 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="space-y-6"
-          >
-            <p className="text-sm font-bold uppercase tracking-[0.25em] text-flame-400">
+        <div className="relative grid gap-12 lg:grid-cols-2">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.25em] text-flame-400 mb-4">
               ¿Listo para bailar?
             </p>
-            <h3 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl mb-4">
-              <span className="bg-gradient-to-r from-flame-100 to-flame-300 bg-clip-text text-transparent">Agenda tu clase muestra gratis</span>
+            <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+              <span className="bg-gradient-to-r from-flame-100 to-flame-300 bg-clip-text text-transparent">Tu primera clase</span>
+            </h2>
+            <div className="first-class-faq mt-6">
+              {faqs.map((faq) => (
+                <details key={faq.question} open className="group border-t border-flame-500/20 py-2">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-bold text-flame-100 [&::-webkit-details-marker]:hidden">
+                    {faq.question}
+                    <span aria-hidden="true" className="text-2xl leading-none text-flame-300 transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="max-w-[54ch] pb-4 leading-relaxed text-foreground/80">
+                    {faq.answer}
+                    {faq.link && (
+                      <a
+                        href={faq.link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex min-h-11 w-fit items-center"
+                      >
+                        <span className="font-bold text-flame-300 underline underline-offset-4">{faq.link.label}</span>
+                      </a>
+                    )}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-center gap-6 rounded-3xl border border-flame-500/20 bg-ink-900/95 p-6 sm:p-10 shadow-2xl shadow-flame-500/10">
+            <h3 className="text-2xl font-extrabold tracking-tight text-flame-100">
+              Agenda tu clase muestra gratis
             </h3>
-            <p className="text-lg text-foreground/70 font-medium max-w-md leading-relaxed">
+            <p className="text-lg text-foreground/80 font-medium leading-relaxed">
               Escríbenos por WhatsApp y empieza tu semana de baile. También preparamos shows para eventos.
             </p>
-            <div className="flex flex-wrap items-center gap-4">
-              <Link
-                href={whatsappLink}
-            target="_blank"
-                className="group relative overflow-hidden inline-flex items-center justify-center rounded-full bg-gradient-to-r from-flame-500 to-flame-600 px-8 py-4 text-base font-bold text-ink-950 shadow-xl shadow-flame-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-flame-500/50 hover:-translate-y-1.5 hover:scale-105"
-              >
-                <span className="relative z-10">Abrir WhatsApp</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-flame-400 to-flame-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-              </Link>
-              <a href="tel:+528110404188" className="text-foreground/70 font-medium hover:text-flame-300 transition-colors duration-300">
+            <Link
+              href={whatsappLink}
+              target="_blank"
+              className="inline-flex min-h-14 items-center justify-center rounded-full bg-gradient-to-r from-flame-500 to-flame-600 px-6 py-4 text-center text-base font-bold text-ink-950 shadow-xl shadow-flame-500/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-flame-500/50"
+            >
+              Consultar disponibilidad por WhatsApp
+            </Link>
+            <div className="flex flex-wrap items-center gap-x-6 border-t border-flame-500/20 pt-3 text-sm font-medium text-foreground/80">
+              <a href="tel:+528110404188" className="inline-flex min-h-11 items-center hover:text-flame-300 transition-colors duration-300">
                 +52 1 81 1040 4188
               </a>
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-flame-300 transition-colors duration-300">
+                {studioAddress}
+              </a>
             </div>
-          </motion.div>
-
-          <motion.form
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            onSubmit={onSubmit}
-            className="rounded-3xl border border-flame-500/20 bg-ink-900/95 backdrop-blur-2xl p-8 sm:p-10 shadow-2xl shadow-flame-500/10 transition-all hover:border-flame-500/40 hover:shadow-flame-500/20"
-          >
-            <div className="grid gap-6">
-              <label className="block">
-                <span className="text-sm font-semibold text-foreground/80 mb-2 block">Nombre</span>
-                <input
-                  name="name"
-                  required
-                  placeholder="Tu nombre"
-                  className="w-full rounded-xl border border-flame-500/20 bg-ink-800/80 px-4 py-3.5 text-base text-foreground placeholder:text-foreground/30 focus:border-flame-500 focus:outline-none focus:ring-2 focus:ring-flame-500/40 transition-all duration-300 hover:border-flame-500/40"
-                />
-              </label>
-              <label className="block">
-                <span className="text-sm font-semibold text-foreground/80 mb-2 block">Correo</span>
-                <input
-                  name="email"
-                  type="email"
-                  placeholder="tucorreo@email.com"
-                  className="w-full rounded-xl border border-flame-500/20 bg-ink-800/80 px-4 py-3.5 text-base text-foreground placeholder:text-foreground/30 focus:border-flame-500 focus:outline-none focus:ring-2 focus:ring-flame-500/40 transition-all duration-300 hover:border-flame-500/40"
-                />
-              </label>
-              <label className="block">
-                <span className="text-sm font-semibold text-foreground/80 mb-2 block">¿Qué te interesa?</span>
-                <select
-                  name="interest"
-                  className="w-full rounded-xl border border-flame-500/20 bg-ink-800/80 px-4 py-3.5 text-base text-foreground focus:border-flame-500 focus:outline-none focus:ring-2 focus:ring-flame-500/40 transition-all duration-300 hover:border-flame-500/40 cursor-pointer appearance-none"
-                >
-                  <option>Salsa</option>
-                  <option>Bachata Sensual</option>
-                  <option>Urbano</option>
-                  <option>Jazz & Contempo</option>
-                  <option>Clase privada</option>
-                </select>
-              </label>
-              <AnimatePresence>
-                {formState.error && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="rounded-xl bg-red-500/20 border border-red-500/30 px-4 py-3 text-sm text-red-300 flex items-center gap-2"
-                  >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    {formState.error}
-                  </motion.div>
-                )}
-                {formState.success && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="rounded-xl bg-green-500/20 border border-green-500/30 px-4 py-3 text-sm text-green-300 flex items-center gap-2"
-                  >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    ¡Mensaje enviado! Redirigiendo a WhatsApp...
-                  </motion.div>
-                )}
-              </AnimatePresence>
-              <button
-                type="submit"
-                disabled={formState.loading}
-                className="mt-2 w-full rounded-xl bg-gradient-to-r from-flame-500 to-flame-600 px-6 py-4 text-base font-bold text-ink-950 shadow-lg shadow-flame-500/30 transition-all duration-300 hover:shadow-xl hover:shadow-flame-500/40 hover:-translate-y-1 hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:scale-100"
-              >
-                {formState.loading ? "Enviando..." : "Enviar por WhatsApp"}
-              </button>
-            </div>
-          </motion.form>
+          </div>
         </div>
       </div>
     </section>
   );
 }
-

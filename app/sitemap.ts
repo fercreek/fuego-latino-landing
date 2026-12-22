@@ -5,7 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Use fixed dates that reflect actual content updates.
   // Update these manually when content changes significantly.
-  const homepageLastModified = new Date('2026-04-06')
+  const homepageLastModified = new Date('2026-12-22')
   const galleryLastModified = new Date('2025-03-01')
   const sanPedroLastModified = new Date('2026-07-01')
 

@@ -1,7 +1,7 @@
 {
   "name": "Fuego Latino Dance Studio",
   "short_name": "Fuego Latino",
-  "description": "Clases de baile latino en Monterrey - Salsa, Bachata, Urbano, Jazz y Contemporáneo",
+  "description": "Clases de baile latino en Monterrey - Salsa, Bachata, Urbano y Cumbia",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#050507",
