@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | Fuego Latino Dance Studio",
   },
   description:
-    "Academia de baile en Monterrey: salsa, bachata, urbano, jazz y danza aérea. Instructores profesionales, grupos reducidos y clase muestra gratis. ¡Reserva hoy!",
+    "Academia de baile en Monterrey: salsa, bachata, urbano y cumbia. Instructores profesionales, grupos reducidos y clase muestra gratis. ¡Reserva hoy!",
   keywords: [
     "clases de baile monterrey",
     "salsa monterrey",
@@ -34,9 +34,8 @@ export const metadata: Metadata = {
     "clases de salsa monterrey",
     "clases de bachata monterrey",
     "baile urbano monterrey",
-    "jazz contemporáneo monterrey",
-    "danza aérea monterrey",
-    "clases de danza aérea mty",
+    "cumbia monterrey",
+    "clases de cumbia monterrey",
     "fuego latino",
     "fuego latino dance studio",
     "estudio de baile monterrey",
@@ -74,7 +73,7 @@ export const metadata: Metadata = {
     url: "https://www.fuegolatino.dance",
     title: "Fuego Latino Dance Studio | Clases de Baile en Monterrey",
     description:
-      "Academia de baile en Monterrey: salsa, bachata, urbano, jazz y danza aérea. Grupos reducidos, instructores profesionales y clase muestra gratis. ¡Reserva hoy!",
+      "Academia de baile en Monterrey: salsa, bachata, urbano y cumbia. Grupos reducidos, instructores profesionales y clase muestra gratis. ¡Reserva hoy!",
     siteName: "Fuego Latino Dance Studio",
     images: [
       {
@@ -90,7 +89,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Fuego Latino Dance Studio | Clases de Baile en Monterrey",
     description:
-      "Academia de baile en Monterrey: salsa, bachata, urbano, jazz y danza aérea. Grupos reducidos, instructores profesionales y clase muestra gratis. ¡Reserva hoy!",
+      "Academia de baile en Monterrey: salsa, bachata, urbano y cumbia. Grupos reducidos, instructores profesionales y clase muestra gratis. ¡Reserva hoy!",
     images: [
       {
         url: "https://fuegolatino.dance/images/og-share.jpg",
@@ -135,7 +134,7 @@ export default function RootLayout({
     "@type": ["DanceSchool", "LocalBusiness", "School"],
     name: "Fuego Latino Dance Studio",
     description:
-      "Clases de salsa, bachata, urbano, jazz y contemporáneo en Monterrey. Espacio seguro, instructores profesionales y comunidad cálida. Agenda tu clase muestra gratis.",
+      "Clases de salsa, bachata, urbano y cumbia en Monterrey. Espacio seguro, instructores profesionales y comunidad cálida. Agenda tu clase muestra gratis.",
     url: "https://fuegolatino.dance",
     logo: "https://fuegolatino.dance/logo.png",
     image: [
@@ -152,20 +151,6 @@ export default function RootLayout({
     },
     telephone: "+52 1 81 1040 4188",
     priceRange: "$$",
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"],
-        opens: "20:00",
-        closes: "22:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Saturday"],
-        opens: "11:00",
-        closes: "13:30",
-      },
-    ],
     geo: {
       "@type": "GeoCoordinates",
       latitude: "25.6607",
@@ -209,7 +194,7 @@ export default function RootLayout({
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Clases de Bachata Sensual",
+            name: "Clases de Bachata",
             description: "Flow caribeño, body rolls y giros suaves. Niveles básico e intermedio.",
             provider: {
               "@type": "Organization",
@@ -233,20 +218,8 @@ export default function RootLayout({
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Clases de Jazz & Contemporáneo",
-            description: "Líneas largas, técnica y flow escénico para adultos.",
-            provider: {
-              "@type": "Organization",
-              name: "Fuego Latino Dance Studio",
-            },
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Clases de Danza Aérea",
-            description: "Danza aérea para kids y adultos los sábados. Fortalece tu cuerpo y descubre todo lo que eres capaz de lograr.",
+            name: "Clases de Cumbia",
+            description: "Ritmo, vueltas y sabor para prender la pista.",
             provider: {
               "@type": "Organization",
               name: "Fuego Latino Dance Studio",

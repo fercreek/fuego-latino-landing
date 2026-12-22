@@ -8,7 +8,7 @@ import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { WhatsAppFloat } from "./components/WhatsAppFloat";
-import { mapsUrl, studioAddress, whatsappNumber, whatsappLink } from "./constants";
+import { classesLink, mapsUrl, studioAddress, whatsappNumber, whatsappLink } from "./constants";
 
 const highlights = [
   { icon: "🤝", title: "Acompañamiento cercano", detail: "Instructores que guían paso a paso y sin juicios." },
@@ -25,7 +25,7 @@ const stylesOffered = [
     gradient: "from-flame-500/20 to-flame-600/10",
   },
   {
-    name: "Bachata Sensual",
+    name: "Bachata",
     emoji: "💫",
     description: "Flow caribeño, body rolls y giros suaves.",
     level: "Básico / Intermedio",
@@ -39,13 +39,16 @@ const stylesOffered = [
     gradient: "from-red-500/20 to-flame-500/10",
   },
   {
-    name: "Jazz & Contempo",
-    emoji: "✨",
-    description: "Líneas largas, técnica y flow escénico para adultos.",
-    level: "Adultos",
+    name: "Cumbia",
+    emoji: "🎶",
+    description: "Ritmo, vueltas y sabor para prender la pista.",
+    level: "Pregunta por tu grupo",
     gradient: "from-orange-500/20 to-flame-500/10",
   },
 ];
+
+// Hidden while the studio confirms its class times; set to true to show the schedule again.
+const showSchedule = false;
 
 const schedule = [
   {
@@ -78,14 +81,6 @@ const schedule = [
     slots: [
       { time: "8:00 PM", classes: ["Salsa On 2"] },
       { time: "9:00 PM", classes: ["Bachata Tradicional"] },
-    ],
-  },
-  {
-    day: "Sábado",
-    emoji: "🤸‍♀️",
-    slots: [
-      { time: "11:00 AM", classes: ["Danza Aérea (Kids)"] },
-      { time: "12:30 PM", classes: ["Danza Aérea (Adultos)"] },
     ],
   },
 ];
@@ -130,17 +125,14 @@ const photoGridItems = [
 // Visible answers and FAQPage structured data share this list, so they cannot drift apart.
 const faqs = [
   {
-    question: "¿Cuánto cuesta la primera clase?",
-    answer: "La clase muestra es gratuita para estudiantes nuevos. Confirma el horario y el cupo por WhatsApp.",
-  },
-  {
     question: "¿Dónde está Fuego Latino Dance Studio?",
     answer: `En ${studioAddress}, 64820, Monterrey, Nuevo León.`,
+    link: { label: "Ver en Google Maps", href: mapsUrl },
   },
   {
     question: "¿Qué puedo bailar?",
     answer:
-      "De lunes a jueves hay salsa, salsa On 2, bachata, bachata tradicional, cumbia, urbano y ladies; los sábados, danza aérea. Revisa los horarios para elegir grupo y nivel.",
+      "Salsa, bachata, urbano y cumbia. Pregunta por WhatsApp qué grupo te queda mejor.",
   },
 ];
 
@@ -150,7 +142,10 @@ const faqStructuredData = {
   mainEntity: faqs.map((faq) => ({
     "@type": "Question",
     name: faq.question,
-    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.link ? `${faq.answer} <a href="${faq.link.href.replaceAll("&", "&amp;")}">${faq.link.label}</a>` : faq.answer,
+    },
   })),
 };
 
@@ -201,7 +196,7 @@ export default function Home() {
           <Hero />
           <Highlights />
           <Styles />
-          <Schedule />
+          {showSchedule ? <Schedule /> : <AskAboutClasses />}
           <SocialMedia />
           <PhotoGrid />
           <GalleryCategories />
@@ -278,7 +273,7 @@ function Hero() {
               variants={fadeUp}
               className="text-base leading-relaxed text-foreground/80 max-w-lg font-medium text-balance sm:text-xl"
             >
-              Salsa, bachata, urbano, jazz y contemporáneo en un espacio seguro y cálido.
+              Salsa, bachata, urbano y cumbia en un espacio seguro y cálido.
               Estamos en {studioAddress}.
             </motion.p>
 
@@ -292,10 +287,10 @@ function Hero() {
                 <div className="absolute inset-0 bg-linear-to-r from-flame-400 to-flame-500 opacity-0 group-hover:opacity-100 transition-opacity" />
               </Link>
               <Link
-                href="#horarios"
+                href="#clases"
                 className="inline-flex w-full items-center justify-center rounded-full border-2 border-flame-500/40 px-6 py-3.5 sm:w-auto text-base font-semibold text-flame-100 transition-all duration-300 hover:-translate-y-1 hover:border-flame-400/60 hover:bg-flame-500/15 hover:shadow-lg hover:shadow-flame-500/20"
               >
-                Ver horarios →
+                Preguntar por clases
               </Link>
             </motion.div>
           </motion.div>
@@ -490,9 +485,48 @@ function Styles() {
   );
 }
 
+function AskAboutClasses() {
+  return (
+    <section id="clases">
+      <div className="relative overflow-hidden rounded-[2.5rem] border border-flame-500/30 bg-gradient-to-br from-ink-900 via-ink-900/95 to-ink-800 p-6 sm:p-10 lg:p-14 shadow-2xl shadow-flame-500/15">
+        <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-flame-500/15 blur-[80px]" />
+        <div className="relative grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.25em] text-flame-400 mb-4">
+              Clases
+            </p>
+            <h2 className="text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
+              <span className="bg-gradient-to-r from-flame-100 to-flame-300 bg-clip-text text-transparent">Encuentra tu grupo</span>
+            </h2>
+            <p className="mt-5 max-w-[46ch] text-lg font-medium leading-relaxed text-foreground/80">
+              Dinos si quieres salsa, bachata, urbano o cumbia y te contamos qué días y horas hay lugar.
+            </p>
+            <Link
+              href={classesLink}
+              target="_blank"
+              className="mt-8 inline-flex min-h-14 w-full items-center justify-center rounded-full bg-gradient-to-r from-flame-500 to-flame-600 px-8 py-4 text-center text-base font-bold text-ink-950 shadow-xl shadow-flame-500/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-flame-500/50 sm:w-auto"
+            >
+              Preguntar por clases en WhatsApp
+            </Link>
+          </div>
+          <div className="relative h-[260px] overflow-hidden rounded-3xl border border-flame-500/20 sm:h-[380px]">
+            <Image
+              src="/images/fuego-clases/clase2.jpeg"
+              alt="Grupo de alumnos de Fuego Latino Dance Studio al terminar una clase"
+              fill
+              sizes="(min-width: 1280px) 512px, (min-width: 1024px) 45vw, 92vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Schedule() {
   return (
-    <section id="horarios" className="relative space-y-10">
+    <section id="clases" className="relative space-y-10">
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_20%,rgba(255,106,0,0.08),transparent_35%),radial-gradient(circle_at_80%_0%,rgba(255,143,51,0.06),transparent_30%)]" />
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -658,7 +692,7 @@ function GalleryCategories() {
     },
     {
       id: "fuego-ladies",
-      title: "Fuego Ladies",
+      title: "Coreografías",
       image: "/images/fuego-ladies/ladies1.jpeg",
       gradient: "from-pink-500/20 to-flame-500/10",
     },
@@ -874,13 +908,25 @@ function FirstClass() {
               <span className="bg-gradient-to-r from-flame-100 to-flame-300 bg-clip-text text-transparent">Tu primera clase</span>
             </h2>
             <div className="first-class-faq mt-6">
-              {faqs.map((faq, idx) => (
-                <details key={faq.question} open={idx === 0} className="group border-t border-flame-500/20 py-2">
+              {faqs.map((faq) => (
+                <details key={faq.question} open className="group border-t border-flame-500/20 py-2">
                   <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-bold text-flame-100 [&::-webkit-details-marker]:hidden">
                     {faq.question}
                     <span aria-hidden="true" className="text-2xl leading-none text-flame-300 transition-transform group-open:rotate-45">+</span>
                   </summary>
-                  <p className="max-w-[54ch] pb-4 leading-relaxed text-foreground/80">{faq.answer}</p>
+                  <p className="max-w-[54ch] pb-4 leading-relaxed text-foreground/80">
+                    {faq.answer}
+                    {faq.link && (
+                      <a
+                        href={faq.link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex min-h-11 w-fit items-center"
+                      >
+                        <span className="font-bold text-flame-300 underline underline-offset-4">{faq.link.label}</span>
+                      </a>
+                    )}
+                  </p>
                 </details>
               ))}
             </div>
@@ -891,7 +937,7 @@ function FirstClass() {
               Agenda tu clase muestra gratis
             </h3>
             <p className="text-lg text-foreground/80 font-medium leading-relaxed">
-              Escríbenos por WhatsApp y empieza tu semana de baile. También hay clase privada y preparamos shows para eventos.
+              Escríbenos por WhatsApp y empieza tu semana de baile. También preparamos shows para eventos.
             </p>
             <Link
               href={whatsappLink}

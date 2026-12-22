@@ -1,25 +1,19 @@
 # Fuego Latino Dance Studio
 
-> Academia de baile en Monterrey, Nuevo León. Clases de salsa, bachata, baile urbano, jazz/contemporáneo y danza aérea para adultos y kids. Grupos reducidos, instructores profesionales, comunidad cálida y clase muestra gratis para nuevos estudiantes.
+> Academia de baile en Monterrey, Nuevo León. Clases de salsa, bachata, urbano y cumbia. Grupos reducidos, instructores profesionales, comunidad cálida y clase muestra gratis para nuevos estudiantes.
 
 Fuego Latino Dance Studio es un estudio presencial ubicado en Las Pampas 903, Residencial la Española, Monterrey, Nuevo León (MX). Ofrece formación en baile latino y escénico con enfoque en técnica, musicalidad y conexión social, además de eventos, sociales, shows y competencias.
 
 ## Clases y estilos
 
 - [Salsa](https://fuegolatino.dance/#estilos): Footwork limpio, musicalidad y conexiones sociales. Todos los niveles.
-- [Bachata Sensual](https://fuegolatino.dance/#estilos): Flow caribeño, body rolls y giros suaves. Niveles básico e intermedio.
+- [Bachata](https://fuegolatino.dance/#estilos): Flow caribeño, body rolls y giros suaves. Niveles básico e intermedio.
 - [Baile Urbano](https://fuegolatino.dance/#estilos): Reggaetón y comercial para soltar energía. Nivel básico.
-- [Jazz & Contemporáneo](https://fuegolatino.dance/#estilos): Líneas largas, técnica y flow escénico para adultos.
-- [Danza Aérea](https://fuegolatino.dance/#estilos): Danza aérea para kids y adultos los sábados, fortalece el cuerpo y la confianza.
+- [Cumbia](https://fuegolatino.dance/#estilos): Ritmo, vueltas y sabor para prender la pista.
 
-## Horarios y ubicación
+## Ubicación y reservas de clase
 
-- [Horarios de clases](https://fuegolatino.dance/#horarios): Clases presenciales en Monterrey. Grupos cercanos, cupo limitado y cambio de nivel según tu avance.
-- Lunes: 8:00 PM Salsa, 9:00 PM Bachata.
-- Martes: 8:00 PM Urbano, 9:00 PM Ladies.
-- Miércoles: 8:00 PM Cumbia, 9:00 PM Salsa.
-- Jueves: 8:00 PM Salsa On 2, 9:00 PM Bachata Tradicional.
-- Sábado: 11:00 AM Danza Aérea (Kids), 12:30 PM Danza Aérea (Adultos).
+- [Preguntar por clases](https://fuegolatino.dance/#clases): Clases presenciales en Monterrey, con cupo limitado. Los días y horas se confirman por WhatsApp.
 - Dirección: Las Pampas 903, Residencial la Española, 64820, Monterrey, Nuevo León, MX.
 - Mapa: https://www.google.com/maps/search/?api=1&query=Fuego+Latino+Dance+Studio+Las+Pampas+903+Monterrey
 
@@ -35,7 +29,7 @@ Fuego Latino Dance Studio es un estudio presencial ubicado en Las Pampas 903, Re
 
 - [Brisa Cup](https://fuegolatino.dance/gallery/brisa-cup): Fotos de la competencia Brisa Cup.
 - [Clases Fuego](https://fuegolatino.dance/gallery/fuego-clases): Momentos de las clases en el estudio.
-- [Fuego Ladies](https://fuegolatino.dance/gallery/fuego-ladies): Grupo Fuego Ladies en acción.
+- [Coreografías](https://fuegolatino.dance/gallery/fuego-ladies): Coreografía de grupo del estudio.
 - [Mambolee One](https://fuegolatino.dance/gallery/mambolee-one): Fotos del evento Mambolee One.
 
 ## Recursos
