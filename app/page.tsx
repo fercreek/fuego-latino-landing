@@ -692,7 +692,7 @@ function GalleryCategories() {
     },
     {
       id: "fuego-ladies",
-      title: "Coreografías",
+      title: "Fuego Ladies",
       image: "/images/fuego-ladies/ladies1.jpeg",
       gradient: "from-pink-500/20 to-flame-500/10",
     },
