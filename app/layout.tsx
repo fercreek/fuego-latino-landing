@@ -155,14 +155,8 @@ export default function RootLayout({
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Wednesday"],
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"],
         opens: "20:00",
-        closes: "22:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Tuesday"],
-        opens: "19:00",
         closes: "22:00",
       },
       {
@@ -177,7 +171,7 @@ export default function RootLayout({
       latitude: "25.6607",
       longitude: "-100.2754",
     },
-    hasMap: "https://maps.google.com/?q=Las+Pampas+903,+Residencial+la+Espa%C3%B1ola,+Monterrey",
+    hasMap: "https://www.google.com/maps/search/?api=1&query=Fuego+Latino+Dance+Studio+Las+Pampas+903+Monterrey",
     sameAs: [
       "https://www.instagram.com/fuegolatino.dancestudio/",
       "https://www.facebook.com/FuegoLatinoDS",

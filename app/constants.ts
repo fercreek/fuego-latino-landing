@@ -7,7 +7,7 @@ export const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURICom
 
 export const studioAddress = "Las Pampas 903, Residencial la Española";
 export const mapsUrl =
-  "https://maps.google.com/?q=Las+Pampas+903,+Residencial+la+Espa%C3%B1ola,+Monterrey";
+  "https://www.google.com/maps/search/?api=1&query=Fuego+Latino+Dance+Studio+Las+Pampas+903+Monterrey";
 
 export const navItems = [
   { label: "Inicio", href: "#hero" },

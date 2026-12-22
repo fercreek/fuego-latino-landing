@@ -60,17 +60,24 @@ const schedule = [
     day: "Martes",
     emoji: "🔥",
     slots: [
-      { time: "7:00 PM", classes: ["Jazz Lírico"] },
       { time: "8:00 PM", classes: ["Urbano"] },
-      { time: "9:00 PM", classes: ["Entrenamiento de Bachata (Men's y Ladies)"] },
+      { time: "9:00 PM", classes: ["Ladies"] },
     ],
   },
   {
     day: "Miércoles",
     emoji: "✨",
     slots: [
-      { time: "8:00 PM", classes: ["Salsa"] },
-      { time: "9:00 PM", classes: ["Bachata"] },
+      { time: "8:00 PM", classes: ["Cumbia"] },
+      { time: "9:00 PM", classes: ["Salsa"] },
+    ],
+  },
+  {
+    day: "Jueves",
+    emoji: "💃",
+    slots: [
+      { time: "8:00 PM", classes: ["Salsa On 2"] },
+      { time: "9:00 PM", classes: ["Bachata Tradicional"] },
     ],
   },
   {
@@ -133,7 +140,7 @@ const faqs = [
   {
     question: "¿Qué puedo bailar?",
     answer:
-      "Hay clases de salsa, bachata, urbano, jazz y contemporáneo, y danza aérea los sábados. Revisa los horarios para elegir grupo y nivel.",
+      "De lunes a jueves hay salsa, salsa On 2, bachata, bachata tradicional, cumbia, urbano y ladies; los sábados, danza aérea. Revisa los horarios para elegir grupo y nivel.",
   },
 ];
 
@@ -525,22 +532,22 @@ function Schedule() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
-        className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+        className="grid gap-5 sm:grid-cols-2 xl:grid-cols-5"
       >
         {schedule.map((row) => (
           <motion.div
             key={row.day}
             variants={fadeUp}
-            className="group relative overflow-hidden rounded-3xl border border-flame-500/30 bg-gradient-to-br from-ink-900/90 via-ink-900/80 to-ink-800/90 p-7 transition-all duration-300 hover:border-flame-500/60 hover:-translate-y-2 hover:shadow-2xl hover:shadow-flame-500/25 hover:scale-[1.02]"
+            className="group relative overflow-hidden rounded-3xl border border-flame-500/30 bg-gradient-to-br from-ink-900/90 via-ink-900/80 to-ink-800/90 p-7 xl:p-5 sm:max-xl:last:col-span-2 transition-all duration-300 hover:border-flame-500/60 hover:-translate-y-2 hover:shadow-2xl hover:shadow-flame-500/25 hover:scale-[1.02]"
           >
             <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-flame-500/15 blur-3xl group-hover:bg-flame-500/25 transition-colors" />
             <div className="absolute inset-px rounded-[22px] border border-white/5 backdrop-blur-[2px] pointer-events-none" />
             <div className="relative">
-              <div className="flex items-center justify-between gap-2 mb-4">
+              <div className="flex items-center justify-between gap-2 mb-4 xl:flex-col xl:items-start">
                 <div className="flex items-center gap-2">
                   <span className="text-2xl">{row.emoji}</span>
                   <div>
-                    <h3 className="text-2xl font-bold text-flame-100 lg:text-xl">{row.day}</h3>
+                    <h3 className="text-2xl font-bold text-flame-100 xl:text-xl">{row.day}</h3>
                     <p className="text-xs text-foreground/70">Cupo limitado · Reserva</p>
                   </div>
                 </div>
@@ -548,18 +555,18 @@ function Schedule() {
                   Presencial
                 </span>
               </div>
-              <div className="space-y-4">
+              <div className="grid gap-4 sm:max-xl:group-last:grid-cols-2">
                 {row.slots.map((slot) => (
                   <div
                     key={slot.time}
-                    className="rounded-2xl bg-ink-800/80 p-5 border border-flame-500/25 shadow-inner shadow-black/40 transition-all duration-300 group-hover:border-flame-500/40"
+                    className="rounded-2xl bg-ink-800/80 p-5 xl:p-3.5 border border-flame-500/25 shadow-inner shadow-black/40 transition-all duration-300 group-hover:border-flame-500/40"
                   >
                     <p className="text-flame-100 font-semibold text-sm mb-3">{slot.time}</p>
                     <div className="flex flex-wrap gap-2 mb-3">
                       {slot.classes.map((cls) => (
                         <span
                           key={cls}
-                          className="rounded-full bg-flame-500/15 px-3 py-1.5 text-xs font-semibold text-flame-50 ring-1 ring-flame-500/40"
+                          className="rounded-full bg-flame-500/15 px-3 xl:px-2 py-1.5 text-xs font-semibold text-flame-50 ring-1 ring-flame-500/40"
                         >
                           {cls}
                         </span>
@@ -570,7 +577,7 @@ function Schedule() {
                         `Hola, quiero reservar clase el ${row.day} a las ${slot.time} en Fuego Latino.\n\nClases disponibles:\n${slot.classes.map(cls => `• ${cls}`).join('\n')}`
                       )}`}
                       target="_blank"
-                      className="inline-flex min-h-11 items-center justify-center w-full rounded-xl bg-gradient-to-r from-flame-500 to-flame-600 px-4 py-2.5 text-sm font-bold text-ink-950 shadow-lg shadow-flame-500/25 transition-all duration-300 hover:shadow-xl hover:shadow-flame-500/35 hover:-translate-y-1 hover:scale-[1.02]"
+                      className="inline-flex min-h-11 items-center justify-center w-full rounded-xl bg-gradient-to-r from-flame-500 to-flame-600 px-2 py-2.5 text-sm font-bold text-ink-950 shadow-lg shadow-flame-500/25 transition-all duration-300 hover:shadow-xl hover:shadow-flame-500/35 hover:-translate-y-1 hover:scale-[1.02]"
                     >
                       Reservar {slot.time}
                     </Link>
