@@ -26,19 +26,25 @@ export function Header() {
   }, []);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (isHomePage) {
-      e.preventDefault();
-      const element = document.querySelector(href);
-      if (element) {
-        const headerOffset = 80;
-        const elementPosition = element.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: "smooth",
-        });
-        setMobileMenuOpen(false);
-      }
+    if (!isHomePage) return;
+    const element = document.querySelector(href);
+    if (!element) return;
+    e.preventDefault();
+
+    const scrollToSection = () => {
+      const headerOffset = 80;
+      window.scrollTo({
+        top: element.getBoundingClientRect().top + window.scrollY - headerOffset,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      });
+    };
+
+    if (mobileMenuOpen) {
+      // The closing height animation cancels a running smooth scroll, so wait for it to end.
+      setMobileMenuOpen(false);
+      setTimeout(scrollToSection, 350);
+    } else {
+      scrollToSection();
     }
   };
 
@@ -49,7 +55,7 @@ export function Header() {
         style={{ transform: `scaleX(${scrollProgress / 100})`, transformOrigin: 'left' }}
       />
       <motion.header
-        initial={{ y: -100 }}
+        initial={false}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
         className={`sticky top-0 z-50 transition-all duration-500 ${
@@ -74,7 +80,7 @@ export function Header() {
             <p className="text-lg font-bold tracking-tight text-flame-100 group-hover:text-flame-50 transition-colors">
               Fuego Latino
             </p>
-            <p className="text-[11px] font-medium text-flame-300/70 tracking-wide">DANCE STUDIO · MTY</p>
+            <p className="text-xs font-medium text-flame-300/80 tracking-wide whitespace-nowrap">DANCE STUDIO · MTY</p>
           </div>
         </Link>
         <nav className="hidden items-center gap-1 text-sm font-medium md:flex">
@@ -83,7 +89,7 @@ export function Header() {
               key={item.href}
               href={isHomePage ? item.href : `/${item.href}`}
               onClick={(e) => handleNavClick(e, item.href)}
-              className="px-4 py-2 rounded-full text-foreground/70 hover:text-flame-100 hover:bg-flame-500/15 transition-all duration-300 hover:scale-105"
+              className="inline-flex min-h-11 items-center px-4 py-2 rounded-full text-foreground/70 hover:text-flame-100 hover:bg-flame-500/15 transition-all duration-300 hover:scale-105"
             >
               {item.label}
             </Link>
@@ -93,17 +99,18 @@ export function Header() {
           <Link
             href={whatsappLink}
             target="_blank"
-            className="hidden sm:flex group relative overflow-hidden rounded-full bg-gradient-to-r from-flame-500 to-flame-600 px-5 py-2.5 text-sm font-bold text-ink-950 shadow-lg shadow-flame-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-flame-500/40 hover:-translate-y-1 hover:scale-105"
+            className="hidden min-h-11 items-center sm:flex group relative overflow-hidden rounded-full bg-gradient-to-r from-flame-500 to-flame-600 px-5 py-2.5 text-sm font-bold text-ink-950 shadow-lg shadow-flame-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-flame-500/40 hover:-translate-y-1 hover:scale-105"
           >
             <span className="relative z-10 flex items-center gap-2">
-              <span className="hidden sm:inline">Agenda en</span> WhatsApp
+              <span className="hidden lg:inline">Agenda en</span> WhatsApp
             </span>
             <div className="absolute inset-0 bg-gradient-to-r from-flame-400 to-flame-500 opacity-0 group-hover:opacity-100 transition-opacity" />
           </Link>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-foreground/70 hover:text-flame-100 hover:bg-flame-500/15 transition-all duration-300"
-            aria-label="Toggle menu"
+            className="md:hidden grid h-11 w-11 place-items-center rounded-lg text-foreground/70 hover:text-flame-100 hover:bg-flame-500/15 transition-all duration-300"
+            aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={mobileMenuOpen}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {mobileMenuOpen ? (

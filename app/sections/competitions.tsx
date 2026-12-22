@@ -47,25 +47,25 @@ const brisaResults = {
     "Bachata Team Shines Alumno Femenino",
     "Salsa Solista Amateur Masculino",
   ],
-  especial: ["7.º lugar — Bachata Solista Alumno"],
+  especial: ["7.º lugar: Bachata Solista Alumno"],
 };
 
 const rumbayanResults = {
-  oro: ["1er lugar - Solista Bachata Jr Femenil", "1er lugar - Grupo Bachata Mixto Open"],
-  plata: ["2do lugar - Pareja Dúo Bachata Shines Mixto"],
-  bronce: ["3er lugar - Solista Salsa Jr Femenil", "3er lugar - Solista Salsa Alumna Femenil"],
+  oro: ["1er lugar: Solista Bachata Jr Femenil", "1er lugar: Grupo Bachata Mixto Open"],
+  plata: ["2do lugar: Pareja Dúo Bachata Shines Mixto"],
+  bronce: ["3er lugar: Solista Salsa Jr Femenil", "3er lugar: Solista Salsa Alumna Femenil"],
   especial: [],
 };
 
 const starCupResults = {
   oro: [
-    "1er lugar – Solista Teens Jazz",
-    "1er lugar – Solista Stars Contemporáneo",
-    "1er lugar – Solista Stars Bachata",
-    "1er lugar – Solista Young Bachata",
+    "1er lugar: Solista Teens Jazz",
+    "1er lugar: Solista Stars Contemporáneo",
+    "1er lugar: Solista Stars Bachata",
+    "1er lugar: Solista Young Bachata",
   ],
-  plata: ["2do lugar – Solista Teens Salsa"],
-  bronce: ["3er lugar – Solista Young Salsa"],
+  plata: ["2do lugar: Solista Teens Salsa"],
+  bronce: ["3er lugar: Solista Young Salsa"],
   especial: [],
 };
 
@@ -117,7 +117,7 @@ function MedalColumn({ title, items, tone }: { title: string; items: string[]; t
   return (
     <motion.div
       variants={fadeUp}
-      className={`rounded-2xl border border-flame-500/20 bg-gradient-to-br ${tone} shadow-lg shadow-flame-500/10 overflow-hidden h-fit`}
+      className={`rounded-2xl border border-flame-500/20 bg-gradient-to-br ${tone} shadow-lg shadow-flame-500/10 overflow-hidden h-fit last:odd:col-span-2 lg:last:odd:col-span-1`}
     >
       <details className="group">
         <summary className="cursor-pointer p-4 outline-none list-none flex items-center justify-between [&::-webkit-details-marker]:hidden">
@@ -277,13 +277,14 @@ function Mambolee() {
 }
 
 function ResultsGrid({ results }: { results: MedalResults }) {
+  const hasMentions = results.especial.length > 0;
   return (
     <motion.div
       variants={staggerParent}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
-      className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
+      className={`grid grid-cols-2 gap-3 sm:gap-4 ${hasMentions ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
     >
       <MedalColumn title="Oro" items={results.oro} tone="from-flame-500/20 to-amber-500/15" />
       <MedalColumn title="Plata" items={results.plata} tone="from-foreground/10 to-ink-800/90" />

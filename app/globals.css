@@ -397,20 +397,32 @@ a {
   z-index: 9999;
 }
 
-@keyframes css-parallax {
-  from {
-    transform: translateY(var(--parallax-start, 100px));
-  }
-  to {
-    transform: translateY(var(--parallax-end, -100px));
-  }
+html {
+  scroll-padding-top: 96px;
 }
 
-@supports (animation-timeline: view()) {
-  .animate-css-parallax {
-    will-change: transform;
-    animation: css-parallax linear both;
-    animation-timeline: view();
-    animation-range: entry 10% cover 50%;
+/* The unlayered `a { color: inherit }` above beats text utilities, so orange buttons
+   rendered white text (2.9:1). Dark text on the brand orange passes AA. */
+a.from-flame-500 {
+  color: var(--color-ink-950);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #ffb84d;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

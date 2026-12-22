@@ -5,6 +5,10 @@ export const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURICom
   whatsappMessage,
 )}`;
 
+export const studioAddress = "Las Pampas 903, Residencial la Española";
+export const mapsUrl =
+  "https://maps.google.com/?q=Las+Pampas+903,+Residencial+la+Espa%C3%B1ola,+Monterrey";
+
 export const navItems = [
   { label: "Inicio", href: "#hero" },
   { label: "Estilos", href: "#estilos" },

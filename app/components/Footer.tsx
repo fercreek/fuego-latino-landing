@@ -11,23 +11,23 @@ export function Footer() {
             <Image src="/logo.png" alt="Fuego Latino Dance Studio - Logo del estudio de baile en Monterrey" width={40} height={40} className="rounded-full" />
             <div>
               <p className="font-bold text-flame-100">Fuego Latino Dance Studio</p>
-              <p className="text-sm text-foreground/50">Monterrey, N.L.</p>
+              <p className="text-sm text-foreground/70">Monterrey, N.L.</p>
             </div>
           </div>
           <div className="flex items-center gap-6">
-            <Link href={whatsappLink} target="_blank" className="text-sm font-medium text-foreground/70 hover:text-flame-300 transition-all duration-300 hover:scale-105">
+            <Link href={whatsappLink} target="_blank" className="inline-flex min-h-11 items-center text-sm font-medium text-foreground/70 hover:text-flame-300 transition-all duration-300 hover:scale-105">
               WhatsApp
             </Link>
-            <Link href="https://www.instagram.com/fuegolatino.dancestudio/" target="_blank" className="text-sm font-medium text-foreground/70 hover:text-flame-300 transition-all duration-300 hover:scale-105">
+            <Link href="https://www.instagram.com/fuegolatino.dancestudio/" target="_blank" className="inline-flex min-h-11 items-center text-sm font-medium text-foreground/70 hover:text-flame-300 transition-all duration-300 hover:scale-105">
               Instagram
             </Link>
-            <Link href="https://www.facebook.com/FuegoLatinoDS" target="_blank" className="text-sm font-medium text-foreground/70 hover:text-flame-300 transition-all duration-300 hover:scale-105">
+            <Link href="https://www.facebook.com/FuegoLatinoDS" target="_blank" className="inline-flex min-h-11 items-center text-sm font-medium text-foreground/70 hover:text-flame-300 transition-all duration-300 hover:scale-105">
               Facebook
             </Link>
           </div>
         </div>
         <div className="mt-6 pt-6 border-t border-flame-500/10 text-center">
-          <p className="text-sm text-foreground/40">© 2024 Fuego Latino Dance Studio. Todos los derechos reservados.</p>
+          <p className="text-sm text-foreground/80">© 2024 Fuego Latino Dance Studio. Todos los derechos reservados.</p>
         </div>
     </div>
     </footer>
