@@ -201,7 +201,7 @@
   object-position: 50% 40%;
 }
 
-.page .film button {
+.page .playback {
   position: absolute;
   right: 18px;
   bottom: 18px;
@@ -215,7 +215,7 @@
   place-items: center;
 }
 
-.page .film button svg {
+.page .playback svg {
   width: 18px;
 }
 
@@ -233,6 +233,7 @@
 }
 
 .page .row {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0,1fr) auto;
   gap: 4px 28px;
@@ -302,12 +303,13 @@
 }
 
 .page .gallery {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3,1fr);
   gap: 6px;
 }
 
-.page .gallery img {
+.page .gallery video {
   width: 100%;
   aspect-ratio: 4/5;
   object-fit: cover;
@@ -564,7 +566,7 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .page .gallery img:nth-child(3) {
+  .page .gallery video:nth-of-type(3) {
     display: none;
   }
 
@@ -618,4 +620,179 @@
 .page section,
 .page footer {
   scroll-margin-top: 94px;
+}
+
+/* Logo: a flame crosses the letters once, then a softer ember follows the pointer.
+   Screen blend over white changes nothing, so only the letters light up. */
+.page .logo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #fff;
+}
+
+.page .logo img {
+  width: 100%;
+}
+
+.page .flame,
+.page .ember {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.page .flame {
+  width: 46%;
+  background: linear-gradient(102deg, transparent, #b93a10 30%, #ff9d2e 50%, #b93a10 70%, transparent);
+  transform: translateX(-110%);
+}
+
+.page .ember {
+  background: radial-gradient(circle 190px at var(--x, 50%) var(--y, 50%), #f07a1e, #a8330d 45%, transparent 72%);
+  opacity: 0;
+  transition: opacity .35s;
+}
+
+@media (hover: hover) {
+  .page .logo:hover .ember {
+    opacity: 1;
+  }
+}
+
+/* The booking message, as it will arrive */
+.page .message > p:first-child {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.page .bubble {
+  position: relative;
+  padding: 16px 20px;
+  border-radius: 4px 14px 14px;
+  background: #dcf5d3;
+  color: var(--ink);
+}
+
+.page .bubble mark {
+  background: none;
+  color: inherit;
+  font-weight: 700;
+}
+
+/* Fire line under the rhythm the pointer is on */
+.page .row::after {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: var(--fire);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.page .row:hover::after,
+.page .row:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page .flame {
+    animation: flame 1.7s cubic-bezier(.45,.05,.4,1) .55s both;
+  }
+
+  .page [data-reveal="wait"] .flame {
+    animation: none;
+  }
+
+  .page .copy > * {
+    animation: rise .7s cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  .page .copy > :nth-child(2) {
+    animation-delay: .1s;
+  }
+
+  .page .copy > :nth-child(3) {
+    animation-delay: .2s;
+  }
+
+  .page .row::after {
+    transition: transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+
+  .page .row .arrow svg {
+    transition: transform .25s;
+  }
+
+  .page .row:hover .arrow svg {
+    transform: translateX(3px);
+  }
+
+  .page .list[data-reveal] .row {
+    transition: opacity .55s ease-out, transform .75s cubic-bezier(.22,1,.36,1);
+    transition-delay: calc(var(--i) * 110ms);
+  }
+
+  .page .list[data-reveal="wait"] .row {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  .page .photo[data-reveal] img {
+    transition: clip-path .95s cubic-bezier(.65,0,.2,1), transform 1.4s cubic-bezier(.2,.7,.2,1);
+    clip-path: inset(0);
+  }
+
+  .page .photo[data-reveal="wait"] img {
+    clip-path: inset(0 0 100%);
+    transform: scale(1.1);
+  }
+
+  .page [data-reveal] > .gallery video {
+    transition: clip-path .85s cubic-bezier(.65,0,.2,1);
+    clip-path: inset(0);
+  }
+
+  .page [data-reveal] > .gallery video:nth-of-type(2) {
+    transition-delay: .14s;
+  }
+
+  .page [data-reveal] > .gallery video:nth-of-type(3) {
+    transition-delay: .28s;
+  }
+
+  .page [data-reveal="wait"] > .gallery video {
+    clip-path: inset(100% 0 0);
+  }
+
+  .page .bubble mark {
+    display: inline-block;
+    animation: pick .5s cubic-bezier(.3,1.5,.5,1);
+  }
+
+  .page .button:active {
+    transform: scale(.98);
+  }
+}
+
+@keyframes flame {
+  to {
+    transform: translateX(330%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes pick {
+  from {
+    color: var(--fire);
+    transform: translateY(-7px);
+  }
 }

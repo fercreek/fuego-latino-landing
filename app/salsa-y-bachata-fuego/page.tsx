@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { locations, sucursales } from "../lib/locations";
-import { HeroVideo } from "./HeroVideo";
+import { ClassVideo } from "./ClassVideo";
+import { FireLogo } from "./FireLogo";
+import { Reveal } from "./Reveal";
 import styles from "./page.module.css";
 
 const loc = locations["salsa-y-bachata-fuego"];
@@ -16,31 +18,28 @@ const rhythms = [
   { id: "cumbia", name: "Cumbia", desc: "Ritmo y sabor tradicional. Para bailar en pareja o en grupo." },
 ];
 
-const gallery = [
-  { src: `${IMG}/duo.webp`, alt: "Los maestros marcan el paso frente al grupo", position: "50% 42%" },
-  { src: `${IMG}/grupo.webp`, alt: "El grupo completo baila bajo los árboles", position: "50% 34%" },
-  { src: `${IMG}/maestra.webp`, alt: "Una maestra enseña el paso", position: "50% 62%" },
+const heroClip = [
+  {
+    src: "/videos/salsa-bachata-hero.mp4",
+    smallSrc: "/videos/salsa-bachata-hero-sm.mp4",
+    poster: `${IMG}/poster.webp`,
+    label: "Clase abierta de Salsa y Bachata Fuego",
+  },
 ];
+
+const gallery = [
+  { src: "/videos/salsa-bachata-pareja.mp4", poster: `${IMG}/clip-pareja.webp`, label: "Los maestros marcan el paso frente al grupo" },
+  { src: "/videos/salsa-bachata-grupo.mp4", poster: `${IMG}/clip-grupo.webp`, label: "El grupo completo baila bajo los árboles" },
+  { src: "/videos/salsa-bachata-maestra.mp4", poster: `${IMG}/clip-maestra.webp`, label: "Una maestra enseña el paso" },
+];
+
+// The page shows this message before sending it, so both read from here.
+const MESSAGE = { start: "Hola, quiero agendar mi clase muestra gratis de ", middle: " en ", end: "." };
 
 const bookingLink = (rhythm: string, branch: string) =>
   `https://wa.me/${loc.waNumber}?text=${encodeURIComponent(
-    `Hola, quiero agendar mi clase muestra gratis de ${rhythm} en ${branch}.`,
+    MESSAGE.start + rhythm + MESSAGE.middle + branch + MESSAGE.end,
   )}`;
-
-function Logo({ className, sizes, priority }: { className?: string; sizes: string; priority?: boolean }) {
-  return (
-    <Image
-      className={className}
-      src={`${IMG}/logo.webp`}
-      alt="Salsa y Bachata Fuego, escuela de baile"
-      width={1560}
-      height={772}
-      sizes={sizes}
-      quality={75}
-      priority={priority}
-    />
-  );
-}
 
 export default function SalsaYBachataFuegoPage() {
   const [rhythm, setRhythm] = useState(rhythms[0].id);
@@ -61,7 +60,7 @@ export default function SalsaYBachataFuegoPage() {
     <div className={styles.page}>
       <header className={`${styles.bar} ${pastHero ? styles.barVisible : ""}`}>
         <a className={styles.brand} href="#inicio" aria-label="Ir al inicio">
-          <Logo sizes="160px" />
+          <Image src={`${IMG}/logo.webp`} alt="Salsa y Bachata Fuego" width={1560} height={772} sizes="160px" />
         </a>
         <nav aria-label="Principal">
           <a href="#clases">Clases</a>
@@ -73,7 +72,7 @@ export default function SalsaYBachataFuegoPage() {
       <main>
         <section className={styles.hero} id="inicio" ref={hero}>
           <div className={styles.intro}>
-            <Logo className={styles.logo} sizes="(max-width: 900px) 86vw, 46vw" priority />
+            <FireLogo sizes="(max-width: 900px) 86vw, 46vw" priority />
             <div className={styles.copy}>
               <h1>Aprende a bailar salsa, bachata y cumbia</h1>
               <p>Todos los niveles, en San Agustín y San Jerónimo. Tu primera clase es gratis.</p>
@@ -83,14 +82,20 @@ export default function SalsaYBachataFuegoPage() {
               </div>
             </div>
           </div>
-          <HeroVideo />
+          <ClassVideo className={styles.film} clips={heroClip} />
         </section>
 
         <section className={styles.styles} id="clases">
-          <div>
+          <Reveal className={styles.list}>
             <h2>Empieza desde cero o sube de nivel</h2>
-            {rhythms.map((r) => (
-              <a className={styles.row} href="#contacto" key={r.id} onClick={() => setRhythm(r.id)}>
+            {rhythms.map((r, i) => (
+              <a
+                className={styles.row}
+                href="#contacto"
+                key={r.id}
+                style={{ "--i": i } as React.CSSProperties}
+                onClick={() => setRhythm(r.id)}
+              >
                 <h3>{r.name}</h3>
                 <p>{r.desc}</p>
                 <span className={styles.arrow}>
@@ -100,43 +105,33 @@ export default function SalsaYBachataFuegoPage() {
                 </span>
               </a>
             ))}
-          </div>
-          <div className={styles.photo}>
+          </Reveal>
+          <Reveal className={styles.photo}>
             <Image
               src={`${IMG}/pareja.webp`}
               alt="Dos maestros guían una clase al aire libre"
               fill
               sizes="(max-width: 900px) 1px, 40vw"
             />
-          </div>
+          </Reveal>
         </section>
 
         <section aria-label="Fotos de clase">
-          <div className={styles.gallery}>
-            {gallery.map((g) => (
-              <Image
-                key={g.src}
-                src={g.src}
-                alt={g.alt}
-                width={1080}
-                height={1920}
-                sizes="(max-width: 900px) 50vw, 34vw"
-                style={{ objectPosition: g.position }}
-              />
-            ))}
-          </div>
+          <Reveal>
+            <ClassVideo className={styles.gallery} clips={gallery} />
+          </Reveal>
           <p className={styles.caption}>Clase abierta en San Pedro de Pinta, marzo de 2026</p>
         </section>
 
         <section className={styles.booking} id="contacto">
-          <div className={styles.photo}>
+          <Reveal className={styles.photo}>
             <Image
               src={`${IMG}/maestro.webp`}
               alt="Maestro de Salsa y Bachata Fuego en clase"
               fill
               sizes="(max-width: 900px) 100vw, 42vw"
             />
-          </div>
+          </Reveal>
           <div className={styles.form}>
             <h2>Tu primera clase es gratis</h2>
             <p>Sin compromiso. Escoge ritmo y sucursal, y sigue por WhatsApp.</p>
@@ -177,6 +172,16 @@ export default function SalsaYBachataFuegoPage() {
                 ))}
               </div>
             </fieldset>
+            <div className={styles.message}>
+              <p>Tu mensaje</p>
+              <p className={styles.bubble}>
+                {MESSAGE.start}
+                <mark key={rhythm}>{rhythm}</mark>
+                {MESSAGE.middle}
+                <mark key={branch}>{branch}</mark>
+                {MESSAGE.end}
+              </p>
+            </div>
             <div className={styles.actions}>
               <a className={styles.button} href={bookingLink(rhythm, branch)} target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -190,7 +195,9 @@ export default function SalsaYBachataFuegoPage() {
       </main>
 
       <footer id="sucursales">
-        <Logo className={styles.logo} sizes="(max-width: 900px) 82vw, 470px" />
+        <Reveal>
+          <FireLogo sizes="(max-width: 900px) 82vw, 470px" />
+        </Reveal>
         {sucursales.map((s) => (
           <div key={s.id}>
             <h3>{s.name}</h3>
