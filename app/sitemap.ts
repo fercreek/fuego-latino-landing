@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://fuegolatino.dance'
+  const baseUrl = 'https://www.fuegolatino.dance'
 
   // Use fixed dates that reflect actual content updates.
   // Update these manually when content changes significantly.

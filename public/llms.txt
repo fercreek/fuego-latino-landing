@@ -6,20 +6,20 @@ Fuego Latino Dance Studio es un estudio presencial ubicado en Las Pampas 903, Re
 
 ## Clases y estilos
 
-- [Salsa](https://fuegolatino.dance/#estilos): Footwork limpio, musicalidad y conexiones sociales. Todos los niveles.
-- [Bachata](https://fuegolatino.dance/#estilos): Flow caribeño, body rolls y giros suaves. Niveles básico e intermedio.
-- [Baile Urbano](https://fuegolatino.dance/#estilos): Reggaetón y comercial para soltar energía. Nivel básico.
-- [Cumbia](https://fuegolatino.dance/#estilos): Ritmo, vueltas y sabor para prender la pista.
+- [Salsa](https://www.fuegolatino.dance/#estilos): Footwork limpio, musicalidad y conexiones sociales. Todos los niveles.
+- [Bachata](https://www.fuegolatino.dance/#estilos): Flow caribeño, body rolls y giros suaves. Niveles básico e intermedio.
+- [Baile Urbano](https://www.fuegolatino.dance/#estilos): Reggaetón y comercial para soltar energía. Nivel básico.
+- [Cumbia](https://www.fuegolatino.dance/#estilos): Ritmo, vueltas y sabor para prender la pista.
 
 ## Ubicación y reservas de clase
 
-- [Preguntar por clases](https://fuegolatino.dance/#clases): Clases presenciales en Monterrey, con cupo limitado. Los días y horas se confirman por WhatsApp.
+- [Preguntar por clases](https://www.fuegolatino.dance/#clases): Clases presenciales en Monterrey, con cupo limitado. Los días y horas se confirman por WhatsApp.
 - Dirección: Las Pampas 903, Residencial la Española, 64820, Monterrey, Nuevo León, MX.
 - Mapa: https://www.google.com/maps/search/?api=1&query=Fuego+Latino+Dance+Studio+Las+Pampas+903+Monterrey
 
 ## Reservar y contacto
 
-- [Reserva tu clase muestra gratis](https://fuegolatino.dance/#contacto): Clase de prueba sin costo para nuevos estudiantes.
+- [Reserva tu clase muestra gratis](https://www.fuegolatino.dance/#contacto): Clase de prueba sin costo para nuevos estudiantes.
 - WhatsApp: https://wa.me/5218110404188
 - Teléfono: +52 1 81 1040 4188
 - Instagram: https://www.instagram.com/fuegolatino.dancestudio/
@@ -27,12 +27,12 @@ Fuego Latino Dance Studio es un estudio presencial ubicado en Las Pampas 903, Re
 
 ## Galería
 
-- [Brisa Cup](https://fuegolatino.dance/gallery/brisa-cup): Fotos de la competencia Brisa Cup.
-- [Clases Fuego](https://fuegolatino.dance/gallery/fuego-clases): Momentos de las clases en el estudio.
-- [Coreografías](https://fuegolatino.dance/gallery/fuego-ladies): Coreografía de grupo del estudio.
-- [Mambolee One](https://fuegolatino.dance/gallery/mambolee-one): Fotos del evento Mambolee One.
+- [Brisa Cup](https://www.fuegolatino.dance/gallery/brisa-cup): Fotos de la competencia Brisa Cup.
+- [Clases Fuego](https://www.fuegolatino.dance/gallery/fuego-clases): Momentos de las clases en el estudio.
+- [Coreografías](https://www.fuegolatino.dance/gallery/fuego-ladies): Coreografía de grupo del estudio.
+- [Mambolee One](https://www.fuegolatino.dance/gallery/mambolee-one): Fotos del evento Mambolee One.
 
 ## Recursos
 
-- [Sitio principal](https://fuegolatino.dance): Home de Fuego Latino Dance Studio.
-- [Sitemap](https://fuegolatino.dance/sitemap.xml): Mapa del sitio.
+- [Sitio principal](https://www.fuegolatino.dance): Home de Fuego Latino Dance Studio.
+- [Sitemap](https://www.fuegolatino.dance/sitemap.xml): Mapa del sitio.

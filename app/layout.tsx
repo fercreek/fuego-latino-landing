@@ -77,7 +77,7 @@ export const metadata: Metadata = {
     siteName: "Fuego Latino Dance Studio",
     images: [
       {
-        url: "https://fuegolatino.dance/images/og-share.jpg",
+        url: "https://www.fuegolatino.dance/images/og-share.jpg",
         width: 1200,
         height: 630,
         alt: "Fuego Latino Dance Studio - Estudio de baile latino moderno en Monterrey, Nuevo León",
@@ -92,7 +92,7 @@ export const metadata: Metadata = {
       "Academia de baile en Monterrey: salsa, bachata, urbano y cumbia. Grupos reducidos, instructores profesionales y clase muestra gratis. ¡Reserva hoy!",
     images: [
       {
-        url: "https://fuegolatino.dance/images/og-share.jpg",
+        url: "https://www.fuegolatino.dance/images/og-share.jpg",
         width: 1200,
         height: 630,
         alt: "Fuego Latino Dance Studio - Estudio de baile latino moderno en Monterrey",
@@ -135,11 +135,11 @@ export default function RootLayout({
     name: "Fuego Latino Dance Studio",
     description:
       "Clases de salsa, bachata, urbano y cumbia en Monterrey. Espacio seguro, instructores profesionales y comunidad cálida. Agenda tu clase muestra gratis.",
-    url: "https://fuegolatino.dance",
-    logo: "https://fuegolatino.dance/logo.png",
+    url: "https://www.fuegolatino.dance",
+    logo: "https://www.fuegolatino.dance/logo.png",
     image: [
-      "https://fuegolatino.dance/images/og-share.jpg",
-      "https://fuegolatino.dance/logo.png",
+      "https://www.fuegolatino.dance/images/og-share.jpg",
+      "https://www.fuegolatino.dance/logo.png",
     ],
     address: {
       "@type": "PostalAddress",
@@ -172,7 +172,7 @@ export default function RootLayout({
       price: "0",
       priceCurrency: "MXN",
       availability: "https://schema.org/InStock",
-      url: "https://fuegolatino.dance#contacto",
+      url: "https://www.fuegolatino.dance#contacto",
     },
     hasOfferCatalog: {
       "@type": "OfferCatalog",

@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 
-const siteUrl = 'https://fuegolatino.dance'
+const siteUrl = 'https://www.fuegolatino.dance'
 
 const disallow = ['/api/', '/_next/', '/competitions/']
 
