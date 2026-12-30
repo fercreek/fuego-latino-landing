@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Update these manually when content changes significantly.
   const homepageLastModified = new Date('2026-12-22')
   const galleryLastModified = new Date('2025-03-01')
-  const sanPedroLastModified = new Date('2026-07-01')
+  const sanPedroLastModified = new Date('2026-12-30')
 
   const galleryCategories = [
     'brisa-cup',

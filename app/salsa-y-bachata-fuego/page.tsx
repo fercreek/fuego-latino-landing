@@ -13,9 +13,9 @@ const telLink = `tel:+52${loc.phone.replace(/\s/g, "")}`;
 const IMG = "/images/salsa-bachata";
 
 const rhythms = [
-  { id: "salsa", name: "Salsa", desc: "On1 y On2, todos los niveles. Del básico al performance." },
-  { id: "bachata", name: "Bachata", desc: "Sensual y tradicional. Conexión, técnica y musicalidad." },
-  { id: "cumbia", name: "Cumbia", desc: "Ritmo y sabor tradicional. Para bailar en pareja o en grupo." },
+  { id: "salsa", name: "Salsa", desc: "Empiezas con el paso básico. Si ya bailas, hay On1 y On2." },
+  { id: "bachata", name: "Bachata", desc: "Sensual y tradicional. Aprendes a escuchar la música y a conectar con tu pareja." },
+  { id: "cumbia", name: "Cumbia", desc: "La que nunca falta en una fiesta. Para bailar en pareja o en grupo." },
 ];
 
 const heroClip = [
@@ -34,7 +34,11 @@ const gallery = [
 ];
 
 // The page shows this message before sending it, so both read from here.
-const MESSAGE = { start: "Hola, quiero agendar mi clase muestra gratis de ", middle: " en ", end: "." };
+const MESSAGE = {
+  start: "Hola, quiero agendar mi clase muestra gratis de ",
+  middle: " en Salsa y Bachata Fuego, sucursal ",
+  end: ". ¿Qué días y horarios hay?",
+};
 
 const bookingLink = (rhythm: string, branch: string) =>
   `https://wa.me/${loc.waNumber}?text=${encodeURIComponent(
@@ -75,10 +79,15 @@ export default function SalsaYBachataFuegoPage() {
             <FireLogo sizes="(max-width: 900px) 86vw, 46vw" priority />
             <div className={styles.copy}>
               <h1>Aprende a bailar salsa, bachata y cumbia</h1>
-              <p>Todos los niveles, en San Agustín y San Jerónimo. Tu primera clase es gratis.</p>
+              <p>Aunque nunca hayas bailado. Tu primera clase es gratis, en San Agustín y San Jerónimo.</p>
               <div className={styles.actions}>
                 <a className={styles.button} href="#contacto">Agendar mi clase gratis</a>
-                <a className={styles.link} href={telLink}>{loc.phone}</a>
+                <a className={`${styles.link} ${styles.call}`} href={telLink} aria-label={`Llamar al ${loc.phone}`}>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" />
+                  </svg>
+                  <span>{loc.phone}</span>
+                </a>
               </div>
             </div>
           </div>
@@ -118,14 +127,14 @@ export default function SalsaYBachataFuegoPage() {
           </Reveal>
         </section>
 
-        <section aria-label="Fotos de clase">
+        <section aria-label="Videos de clase">
           <Reveal>
             <ClassVideo className={styles.gallery} clips={gallery} />
           </Reveal>
           <p className={styles.caption}>Clase abierta en San Pedro de Pinta, marzo de 2026</p>
         </section>
 
-        <section className={styles.booking} id="contacto">
+        <section className={styles.booking}>
           <Reveal className={styles.photo}>
             <Image
               src={`${IMG}/maestro.webp`}
@@ -136,7 +145,7 @@ export default function SalsaYBachataFuegoPage() {
               sizes="(max-width: 900px) 100vw, 42vw"
             />
           </Reveal>
-          <div className={styles.form}>
+          <div className={styles.form} id="contacto">
             <h2>Tu primera clase es gratis</h2>
             <p>Sin compromiso. Escoge ritmo y sucursal, y sigue por WhatsApp.</p>
             <fieldset>
@@ -217,6 +226,7 @@ export default function SalsaYBachataFuegoPage() {
         ))}
         <div className={styles.baseline}>
           <a className={styles.link} href={telLink}>{loc.phone}</a>
+          <a className={styles.link} href={bookingLink(rhythm, branch)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a className={styles.link} href="https://www.fuegolatino.dance">Fuego Latino Dance Studio</a>
         </div>
       </footer>

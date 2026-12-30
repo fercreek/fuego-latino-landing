@@ -18,6 +18,7 @@ const prefersStill = () => {
 export function ClassVideo({ clips, className }: { clips: Clip[]; className: string }) {
   const box = useRef<HTMLDivElement>(null);
   const wanted = useRef(true);
+  const started = useRef(false);
   const [playing, setPlaying] = useState(false);
 
   const setAll = (play: boolean) => {
@@ -26,8 +27,11 @@ export function ClassVideo({ clips, className }: { clips: Clip[]; className: str
       if (!video.offsetParent) return;
       // React does not write the muted attribute, and browsers only autoplay muted video.
       video.muted = true;
+      // Safari picks the source before layout and takes the large file on a phone; loading again re-reads the media query.
+      if (!started.current && video.querySelectorAll("source").length > 1) video.load();
       video.play().catch(() => {});
     });
+    if (play) started.current = true;
   };
 
   useEffect(() => {

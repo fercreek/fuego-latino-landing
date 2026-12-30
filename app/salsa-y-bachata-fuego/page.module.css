@@ -521,7 +521,7 @@
 
   .page .film {
     order: 2;
-    height: min(43svh,460px);
+    height: min(38svh,440px);
     min-height: 300px;
   }
 
@@ -540,11 +540,32 @@
     margin-bottom: 22px;
   }
 
-  .page .copy .button {
-    width: 100%;
+  .page .copy .actions {
+    flex-wrap: nowrap;
+    gap: 10px;
   }
 
-  .page .copy .link {
+  .page .copy .button {
+    width: auto;
+    flex: 1;
+  }
+
+  .page .copy .call {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 58px;
+    height: 58px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+
+  .page .copy .call svg {
+    display: block;
+    width: 24px;
+  }
+
+  .page .copy .call span {
     display: none;
   }
 
@@ -575,6 +596,7 @@
   }
 
   .page .booking .photo {
+    order: 2;
     min-height: 0;
     height: 96vw;
     max-height: 640px;
@@ -608,6 +630,48 @@
     padding: 15px 6px;
   }
 
+}
+
+/* Tablets: the hero keeps its button on the first screen. */
+@media(min-width:600px) and (max-width:900px) {
+  .page .hero .film {
+    height: min(38svh,400px);
+  }
+}
+
+/* Short phones, or a phone with the browser bars open: the button goes before the video. */
+@media(max-width:900px) and (max-height:760px) {
+  .page .copy {
+    order: 2;
+    padding-top: 0;
+  }
+
+  .page .film {
+    order: 3;
+    margin-top: 24px;
+  }
+}
+
+/* A phone on its side */
+@media(max-width:900px) and (max-height:500px) {
+  .page .intro .logo {
+    width: min(60vw,62svh);
+    margin-block: 8px;
+  }
+
+  .page .intro h1 {
+    font-size: 30px;
+  }
+
+  .page .intro p {
+    margin-bottom: 12px;
+  }
+}
+
+@media(scripting:none) {
+  .page .playback {
+    display: none;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -659,6 +723,10 @@
   .page .logo:hover .ember {
     opacity: 1;
   }
+}
+
+.page .call svg {
+  display: none;
 }
 
 /* The booking message, as it will arrive */
