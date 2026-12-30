@@ -1,4 +1,11 @@
 import type { Metadata } from "next";
+import { Hanken_Grotesk } from "next/font/google";
+
+const hanken = Hanken_Grotesk({
+  variable: "--font-salsa",
+  subsets: ["latin"],
+  display: "swap",
+});
 
 const PAGE_URL = "https://www.fuegolatino.dance/salsa-y-bachata-fuego";
 
@@ -21,7 +28,7 @@ export const metadata: Metadata = {
     siteName: "Salsa y Bachata Fuego",
     images: [
       {
-        url: "https://www.fuegolatino.dance/images/fuego-clases/syb-hero.jpg",
+        url: "https://www.fuegolatino.dance/images/salsa-bachata/share.jpg",
         width: 1200,
         height: 630,
         alt: "Salsa y Bachata Fuego - Academia de baile en San Agustín y San Jerónimo, N.L.",
@@ -34,7 +41,7 @@ export const metadata: Metadata = {
     title: "Clases de Baile en San Agustín y San Jerónimo | Salsa y Bachata Fuego",
     description:
       "Clases de salsa, bachata y cumbia en San Agustín (San Pedro Garza García) y San Jerónimo, Monterrey. Grupos reducidos, instructores con experiencia y clase muestra gratis.",
-    images: ["https://www.fuegolatino.dance/images/fuego-clases/syb-hero.jpg"],
+    images: ["https://www.fuegolatino.dance/images/salsa-bachata/share.jpg"],
   },
 };
 
@@ -51,8 +58,8 @@ export default function SalsaYBachataFuegoLayout({
       "Clases de salsa, bachata y cumbia en San Agustín (San Pedro Garza García) y San Jerónimo, Monterrey. Grupos reducidos, instructores con experiencia y clase muestra gratis.",
     url: PAGE_URL,
     image: [
-      "https://www.fuegolatino.dance/images/fuego-clases/syb-hero.jpg",
-      "https://www.fuegolatino.dance/syb-fuego-logo.jpg",
+      "https://www.fuegolatino.dance/images/salsa-bachata/share.jpg",
+      "https://www.fuegolatino.dance/images/salsa-bachata/logo.webp",
     ],
     address: {
       "@type": "PostalAddress",
@@ -92,7 +99,7 @@ export default function SalsaYBachataFuegoLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      {children}
+      <div className={hanken.variable}>{children}</div>
     </>
   );
 }
