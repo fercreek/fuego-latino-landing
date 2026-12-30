@@ -150,12 +150,15 @@ export default function SanPedroPage() {
       {/* SUCURSALES */}
       <section id="sucursales" className="scroll-mt-20 px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-2 text-xs tracking-[0.3em] text-gray-500 uppercase font-medium">
-            Sucursales
-          </p>
-          <h2 className="mb-10 text-3xl sm:text-4xl font-black tracking-tight text-gray-900">
-            Dónde estamos
-          </h2>
+          <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-10">
+            <div>
+              <p className="mb-2 text-xs tracking-[0.3em] text-gray-500 uppercase font-medium">Sucursales</p>
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-gray-900">Dónde estamos</h2>
+            </div>
+            <p className="max-w-sm text-base leading-relaxed text-gray-600 md:text-right">
+              Elige la que te quede más cerca y agenda tu clase muestra por WhatsApp.
+            </p>
+          </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {sucursales.map((s) => (
               <div
@@ -241,12 +244,15 @@ export default function SanPedroPage() {
       {/* ESTILOS */}
       <section id="clases" className="scroll-mt-20 px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-2 text-xs tracking-[0.3em] text-gray-500 uppercase font-medium">
-            Clases disponibles
-          </p>
-          <h2 className="mb-12 text-3xl sm:text-4xl font-black tracking-tight text-gray-900">
-            ¿Qué bailamos?
-          </h2>
+          <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-10">
+            <div>
+              <p className="mb-2 text-xs tracking-[0.3em] text-gray-500 uppercase font-medium">Clases disponibles</p>
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-gray-900">¿Qué bailamos?</h2>
+            </div>
+            <p className="max-w-sm text-base leading-relaxed text-gray-600 md:text-right">
+              Salsa, bachata y cumbia en San Agustín y en San Jerónimo.
+            </p>
+          </div>
           <div className="grid gap-px bg-gray-100 sm:grid-cols-3 rounded-xl overflow-hidden border border-gray-100">
             {styles.map((s) => (
               <div
