@@ -632,10 +632,46 @@
 
 }
 
-/* Tablets: the hero keeps its button on the first screen. */
+/* Keep booking labels on one line without reducing the tap area. */
+@media (max-width: 359px) {
+  .page .bar .brand img {
+    height: 50px;
+  }
+
+  .page .bar .button,
+  .page .copy .button,
+  .page .form .button {
+    padding-inline: 12px;
+    text-align: center;
+  }
+
+  .page .copy .button {
+    font-size: 16px;
+  }
+
+  .page .form .button {
+    font-size: 18px;
+  }
+
+  .page footer .links {
+    column-gap: 12px;
+    font-size: 16px;
+  }
+}
+
+/* Tablets: keep the first action visible and compare both branches side by side. */
 @media(min-width:600px) and (max-width:900px) {
   .page .hero .film {
     height: min(38svh,400px);
+  }
+
+  .page footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page footer > :first-child {
+    grid-column: 1 / -1;
+    justify-self: center;
   }
 }
 
