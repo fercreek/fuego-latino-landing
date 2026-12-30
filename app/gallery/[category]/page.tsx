@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { GalleryClient } from "./GalleryClient";
 
-const baseUrl = "https://fuegolatino.dance";
+const baseUrl = "https://www.fuegolatino.dance";
 
 const galleryCategories = {
   "brisa-cup": {
