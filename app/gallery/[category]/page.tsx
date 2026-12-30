@@ -23,6 +23,7 @@ const galleryCategories = {
     description: "Clases de salsa, bachata, urbano y cumbia en Fuego Latino Dance Studio, Monterrey NL — fotos reales",
     longDescription: "Descubre cómo son nuestras clases de salsa, bachata, urbano y cumbia en Monterrey. Estudiantes aprendiendo en un ambiente seguro, profesional y con instructores certificados.",
     images: [
+      "/images/fuego-clases/clase-grupo.jpg",
       "/images/fuego-clases/clase2.jpeg",
     ],
   },

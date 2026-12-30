@@ -687,7 +687,7 @@ function GalleryCategories() {
     {
       id: "fuego-clases",
       title: "Fuego Clases",
-      image: "/images/fuego-clases/clase2.jpeg",
+      image: "/images/fuego-clases/clase-grupo.jpg",
       gradient: "from-flame-500/20 to-amber-500/10",
     },
     {
