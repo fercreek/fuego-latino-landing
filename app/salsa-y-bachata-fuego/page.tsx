@@ -14,12 +14,29 @@ const styles = [
   { num: "03", name: "Cumbia", desc: "Ritmo y sabor tradicional. Para bailar en pareja o en grupo." },
 ];
 
+const steps = [
+  { num: "1", title: "Escríbenos por WhatsApp", desc: "Déjanos tu nombre y tu número." },
+  { num: "2", title: "Elige sucursal y estilo", desc: "San Agustín o San Jerónimo, y lo que quieras bailar." },
+  { num: "3", title: "Toma tu clase muestra gratis", desc: "Sin compromiso." },
+];
+
+const facts = [
+  { label: "2 sucursales", desc: "San Agustín y San Jerónimo" },
+  { label: "3 estilos", desc: "Salsa, bachata y cumbia" },
+  { label: "Clase muestra gratis", desc: "Sin compromiso" },
+];
+
+const branchLink = (branch: string) =>
+  `https://wa.me/${loc.waNumber}?text=${encodeURIComponent(
+    `Hola, quiero agendar una clase muestra en Salsa y Bachata Fuego, sucursal ${branch}.`,
+  )}`;
+
 export default function SanPedroPage() {
-  const [form, setForm] = useState({ nombre: "", tel: "", interes: "Salsa" });
+  const [form, setForm] = useState({ nombre: "", tel: "", sucursal: "San Agustín", interes: "Salsa" });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const msg = `Hola, soy ${form.nombre} (${form.tel}). Me interesa: ${form.interes}. Quiero agendar una clase muestra en Salsa y Bachata Fuego.`;
+    const msg = `Hola, soy ${form.nombre} (${form.tel}). Me interesa: ${form.interes}, sucursal: ${form.sucursal}. Quiero agendar una clase muestra en Salsa y Bachata Fuego.`;
     window.open(
       `https://wa.me/${loc.waNumber}?text=${encodeURIComponent(msg)}`,
       "_blank",
@@ -33,19 +50,24 @@ export default function SanPedroPage() {
       <header className="sticky top-0 z-50 bg-[#fdfaf8]/95 backdrop-blur-xl border-b border-gray-100">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
           <Link href="https://www.fuegolatino.dance" className="flex items-center gap-3">
-            <div className="relative w-48 h-16 shrink-0">
-              <Image
-                src="/syb-fuego-logo.jpg"
-                alt="Salsa y Bachata Fuego"
-                fill
-                className="object-contain object-left"
-              />
-            </div>
+            <Image
+              src="/syb-fuego-logo-trim.png"
+              alt="Salsa y Bachata Fuego"
+              width={776}
+              height={382}
+              priority
+              className="h-14 w-auto mix-blend-multiply"
+            />
           </Link>
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-700">
+            <a href="#sucursales" className="inline-flex min-h-11 items-center hover:text-[#d05020] transition-colors">Sucursales</a>
+            <a href="#clases" className="inline-flex min-h-11 items-center hover:text-[#d05020] transition-colors">Clases</a>
+            <a href="#contacto" className="inline-flex min-h-11 items-center hover:text-[#d05020] transition-colors">Primera clase</a>
+          </nav>
           <Link
             href={waLink}
             target="_blank"
-            className="rounded-lg bg-[#d05020] hover:bg-[#b04010] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200"
+            className="inline-flex min-h-11 items-center rounded-lg bg-[#d05020] hover:bg-[#b04010] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200"
           >
             Agenda en WhatsApp
           </Link>
@@ -69,8 +91,8 @@ export default function SanPedroPage() {
         <div className="relative mx-auto max-w-6xl">
           <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
             {/* Texto */}
-            <div className="flex-1 min-w-0">
-              <p className="mb-6 text-xs tracking-[0.3em] text-gray-400 uppercase font-medium">
+            <div className="w-full flex-1 min-w-0">
+              <p className="mb-6 text-xs tracking-[0.3em] text-gray-500 uppercase font-medium">
                 Academia de Baile
               </p>
               <h1 className="text-[clamp(3rem,8vw,6.5rem)] font-black tracking-tighter leading-[0.9] text-gray-900">
@@ -114,15 +136,21 @@ export default function SanPedroPage() {
               </div>
             </div>
           </div>
+          <dl className="mt-12 grid gap-px overflow-hidden rounded-xl border border-gray-200 bg-gray-200 sm:grid-cols-3">
+            {facts.map((f) => (
+              <div key={f.label} className="bg-white px-6 py-4">
+                <dt className="text-lg font-black tracking-tight text-gray-900">{f.label}</dt>
+                <dd className="text-sm text-gray-600">{f.desc}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      <hr className="border-gray-100 mx-6" />
-
       {/* SUCURSALES */}
-      <section className="px-6 py-16 sm:py-20">
+      <section id="sucursales" className="scroll-mt-20 px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-2 text-xs tracking-[0.3em] text-gray-400 uppercase font-medium">
+          <p className="mb-2 text-xs tracking-[0.3em] text-gray-500 uppercase font-medium">
             Sucursales
           </p>
           <h2 className="mb-10 text-3xl sm:text-4xl font-black tracking-tight text-gray-900">
@@ -154,12 +182,22 @@ export default function SanPedroPage() {
                     <span className="font-semibold text-gray-600">Estilos:</span> {s.styles}
                   </p>
                 )}
-                <div className="mt-4 flex items-center gap-4">
+                {!s.comingSoon && (
+                  <a
+                    href={branchLink(s.name)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-5 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#d05020] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#b04010]"
+                  >
+                    Agendar en {s.name}
+                  </a>
+                )}
+                <div className="mt-2 flex flex-wrap items-center gap-x-4">
                   {s.mapsUrl && (
                     <Link
                       href={s.mapsUrl}
                       target="_blank"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#d05020] hover:text-[#b04010] transition-colors"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-[#d05020] hover:text-[#b04010] transition-colors"
                     >
                       <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
@@ -171,7 +209,7 @@ export default function SanPedroPage() {
                     <Link
                       href={s.facebookUrl}
                       target="_blank"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#d05020] hover:text-[#b04010] transition-colors"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-[#d05020] hover:text-[#b04010] transition-colors"
                     >
                       <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9v-2.89h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.19 2.24.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.89h-2.34v6.99C18.34 21.13 22 16.99 22 12Z" />
@@ -183,7 +221,7 @@ export default function SanPedroPage() {
                     <Link
                       href={s.instagramUrl}
                       target="_blank"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#d05020] hover:text-[#b04010] transition-colors"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-[#d05020] hover:text-[#b04010] transition-colors"
                     >
                       <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.15-3.23 1.66-4.77 4.92-4.92 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07c-4.35.2-6.78 2.62-6.98 6.98C0.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.35 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84Zm0 10.16A4 4 0 1 1 12 8a4 4 0 0 1 0 8Zm6.41-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z" />
@@ -201,9 +239,9 @@ export default function SanPedroPage() {
       <hr className="border-gray-100 mx-6" />
 
       {/* ESTILOS */}
-      <section className="px-6 py-16 sm:py-20">
+      <section id="clases" className="scroll-mt-20 px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-2 text-xs tracking-[0.3em] text-gray-400 uppercase font-medium">
+          <p className="mb-2 text-xs tracking-[0.3em] text-gray-500 uppercase font-medium">
             Clases disponibles
           </p>
           <h2 className="mb-12 text-3xl sm:text-4xl font-black tracking-tight text-gray-900">
@@ -229,15 +267,30 @@ export default function SanPedroPage() {
       <hr className="border-gray-100 mx-6" />
 
       {/* FORMULARIO */}
-      <section id="contacto" className="px-6 py-16 sm:py-20">
-        <div className="mx-auto max-w-lg">
-          <p className="mb-2 text-xs tracking-[0.3em] text-gray-400 uppercase font-medium">
-            Primera clase
-          </p>
-          <h2 className="mb-8 text-3xl font-black tracking-tight text-gray-900">
-            Agenda tu clase muestra gratis
-          </h2>
-          <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+      <section id="contacto" className="scroll-mt-20 px-6 py-16 sm:py-20">
+        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p className="mb-2 text-xs tracking-[0.3em] text-gray-500 uppercase font-medium">
+              Primera clase
+            </p>
+            <h2 className="mb-10 text-3xl sm:text-4xl font-black tracking-tight text-gray-900">
+              Agenda tu clase muestra gratis
+            </h2>
+            <ol className="flex flex-col gap-6">
+              {steps.map((step) => (
+                <li key={step.num} className="flex gap-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#d05020]/10 text-base font-black text-[#d05020]">
+                    {step.num}
+                  </span>
+                  <div>
+                    <p className="font-bold text-gray-900">{step.title}</p>
+                    <p className="text-sm text-gray-600">{step.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <form onSubmit={handleSubmit} className="flex flex-col gap-3 self-start rounded-2xl border border-gray-200 bg-white p-6 shadow-xl shadow-gray-200/60 sm:p-8">
             <input
               required
               placeholder="Nombre"
@@ -254,6 +307,17 @@ export default function SanPedroPage() {
               className="rounded-lg border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#d05020]/50 focus:outline-none focus:ring-1 focus:ring-[#d05020]/20 transition-all bg-white"
             />
             <select
+              aria-label="Sucursal"
+              value={form.sucursal}
+              onChange={(e) => setForm({ ...form, sucursal: e.target.value })}
+              className="rounded-lg border border-gray-200 px-4 py-3 text-sm text-gray-900 focus:border-[#d05020]/50 focus:outline-none focus:ring-1 focus:ring-[#d05020]/20 transition-all bg-white"
+            >
+              <option>San Agustín</option>
+              <option>San Jerónimo</option>
+              <option>Todavía no sé</option>
+            </select>
+            <select
+              aria-label="Estilo"
               value={form.interes}
               onChange={(e) => setForm({ ...form, interes: e.target.value })}
               className="rounded-lg border border-gray-200 px-4 py-3 text-sm text-gray-900 focus:border-[#d05020]/50 focus:outline-none focus:ring-1 focus:ring-[#d05020]/20 transition-all bg-white"
@@ -270,7 +334,7 @@ export default function SanPedroPage() {
             >
               Enviar por WhatsApp →
             </button>
-            <p className="text-center text-xs text-gray-400 mt-1">
+            <p className="text-center text-xs text-gray-500 mt-1">
               Sin compromiso. Te contactamos por WhatsApp.
             </p>
           </form>
@@ -282,28 +346,28 @@ export default function SanPedroPage() {
         <div className="mx-auto max-w-6xl px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Image
-              src="/syb-fuego-logo.jpg"
+              src="/syb-fuego-logo-trim.png"
               alt="Salsa y Bachata Fuego"
-              width={120}
-              height={42}
-              className="object-contain"
+              width={776}
+              height={382}
+              className="h-12 w-auto mix-blend-multiply"
             />
-            <p className="text-xs text-gray-400">San Agustín · San Jerónimo, N.L.</p>
+            <p className="text-xs text-gray-500">San Agustín · San Jerónimo, N.L.</p>
           </div>
-          <div className="flex items-center gap-6 text-xs text-gray-400">
-            <Link href={waLink} target="_blank" className="hover:text-gray-600 transition-colors">
+          <div className="flex items-center gap-6 text-xs text-gray-500">
+            <Link href={waLink} target="_blank" className="inline-flex min-h-11 items-center hover:text-gray-900 transition-colors">
               WhatsApp
             </Link>
             {loc.instagram && (
               <Link
                 href={`https://www.instagram.com/${loc.instagram}/`}
                 target="_blank"
-                className="hover:text-gray-600 transition-colors"
+                className="inline-flex min-h-11 items-center hover:text-gray-900 transition-colors"
               >
                 Instagram
               </Link>
             )}
-            <Link href="https://www.fuegolatino.dance" className="hover:text-gray-600 transition-colors">
+            <Link href="https://www.fuegolatino.dance" className="inline-flex min-h-11 items-center hover:text-gray-900 transition-colors">
               Fuego Latino Dance Studio
             </Link>
           </div>
