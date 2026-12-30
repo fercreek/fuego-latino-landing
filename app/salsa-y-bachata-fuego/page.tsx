@@ -109,6 +109,8 @@ export default function SalsaYBachataFuegoPage() {
           <Reveal className={styles.photo}>
             <Image
               src={`${IMG}/pareja.webp`}
+              loading="eager"
+              fetchPriority="low"
               alt="Dos maestros guían una clase al aire libre"
               fill
               sizes="(max-width: 900px) 1px, 40vw"
@@ -127,6 +129,8 @@ export default function SalsaYBachataFuegoPage() {
           <Reveal className={styles.photo}>
             <Image
               src={`${IMG}/maestro.webp`}
+              loading="eager"
+              fetchPriority="low"
               alt="Maestro de Salsa y Bachata Fuego en clase"
               fill
               sizes="(max-width: 900px) 100vw, 42vw"
