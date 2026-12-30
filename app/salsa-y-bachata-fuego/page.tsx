@@ -261,7 +261,7 @@ export default function SanPedroPage() {
               <option>Salsa</option>
               <option>Bachata</option>
               <option>Urbano</option>
-              <option>Jazz &amp; Contempo</option>
+              <option>Cumbia</option>
               <option>No sé, quiero explorar</option>
             </select>
             <button
